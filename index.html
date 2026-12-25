@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سامانه پرسشنامه‌های پژوهش ایمنی ساخت‌وساز</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --primary-soft: #f0fdfa;
+      --accent: #d97706;
+      --danger: #dc2626;
+      --radius: 16px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      min-height: 100vh;
+      padding-bottom: 60px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+
+    /* Header & Progress */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: none;
+    }
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .topbar-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .progress-wrap {
+      flex: 1;
+      max-width: 260px;
+      background: var(--surface-2);
+      height: 8px;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: 99px;
+      transition: width 0.35s ease;
+    }
+    .progress-text {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .hero {
+      text-align: center;
+      padding: 36px 24px;
+      background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%);
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #ccfbf1;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 1.5rem; font-weight: 800; margin-bottom: 10px; line-height: 1.45; }
+    h2 { font-size: 1.15rem; font-weight: 700; margin-bottom: 14px; color: var(--text); }
+    h3 { font-size: 1rem; font-weight: 700; margin-bottom: 10px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; }
+
+    /* Portal Grid */
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .portal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .portal-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+    .portal-card p { font-size: 0.88rem; color: var(--muted); }
+    .portal-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* Form Controls */
+    .field { margin-bottom: 20px; }
+    .field label.q-label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.96rem;
+      margin-bottom: 10px;
+    }
+    .req { color: var(--danger); margin-right: 4px; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    input[type="text"], input[type="number"], select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* Radio Option Cards */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    .opt-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: #fff;
+      font-size: 0.92rem;
+    }
+    .opt-card:hover { border-color: #94a3b8; background: #f8fafc; }
+    .opt-card input { accent-color: var(--primary); width: 18px; height: 18px; flex-shrink: 0; }
+    .opt-card:has(input:checked) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      font-weight: 600;
+    }
+
+    /* Likert 1-5 */
+    .likert-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+    .likert-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px 6px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.15s;
+      font-size: 0.8rem;
+      gap: 4px;
+    }
+    .likert-btn input { display: none; }
+    .likert-btn .num {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .likert-btn:hover { border-color: #94a3b8; }
+    .likert-btn:has(input:checked) {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #fff;
+    }
+    .likert-btn:has(input:checked) .num { color: #fff; }
+
+    /* AHP Matrix */
+    .ahp-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      background: #fcfdfd;
+    }
+    .ahp-headers {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.93rem;
+    }
+    .ahp-side {
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+    }
+    .ahp-scale {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 6px;
+    }
+    .ahp-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px 4px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: #fff;
+      transition: all 0.15s;
+    }
+    .ahp-cell input { display: none; }
+    .ahp-cell.mid { background: #f8fafc; }
+    .ahp-cell:has(input:checked) {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .ahp-legend {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    /* CSRI Hazard Row */
+    .csri-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+      background: #fff;
+    }
+    .csri-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .code-tag {
+      font-family: monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 8px;
+      background: var(--text);
+      color: #fff;
+    }
+    .type-tag {
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 8px;
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 600;
+    }
+    .csri-desc { font-weight: 600; font-size: 0.96rem; margin-bottom: 14px; }
+    .csri-sublabel { font-size: 0.84rem; color: var(--muted); font-weight: 600; margin: 10px 0 6px; }
+
+    /* Scene Image */
+    .scene-img-wrap {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      margin-bottom: 20px;
+      cursor: zoom-in;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .scene-img-wrap img {
+      width: 100%;
+      max-height: 420px;
+      object-fit: contain;
+      display: block;
+    }
+    .zoom-hint {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(15, 23, 42, 0.75);
+      color: #fff;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .img-fallback {
+      color: #cbd5e1;
+      text-align: center;
+      padding: 40px 20px;
+      font-size: 0.9rem;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.92);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border-radius: 10px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-outline { background: #fff; color: var(--text); border: 1.5px solid var(--border); }
+    .btn-outline:hover { background: var(--surface-2); }
+    .btn-sm { padding: 8px 14px; font-size: 0.84rem; border-radius: 10px; }
+
+    .nav-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .alert {
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .alert-error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    .alert-info { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; display: block; }
+
+    .success-box {
+      text-align: center;
+      padding: 44px 24px;
+    }
+    .success-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: #dcfce7;
+      color: #15803d;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--text);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      z-index: 300;
+      display: none;
+    }
+
+    @media (max-width: 600px) {
+      .card { padding: 20px 16px; }
+      .likert-btn { font-size: 0.72rem; padding: 8px 3px; }
+      .ahp-scale { gap: 4px; }
+      .ahp-cell { font-size: 0.8rem; padding: 7px 2px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Sticky Progress Bar -->
+  <div id="topbar" class="topbar">
+    <div class="topbar-inner">
+      <div id="topbar-title" class="topbar-title">پرسشنامه پژوهش</div>
+      <div class="progress-wrap"><div id="progress-bar" class="progress-bar"></div></div>
+      <div id="progress-text" class="progress-text">0%</div>
+    </div>
+  </div>
+
+  <!-- Main App Container -->
+  <div id="app" class="container"></div>
+
+  <!-- Lightbox for Scene Zoom -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="بزرگ‌نمایی تصویر" />
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+<script>
+  // =========================================================================
+  // لینک Web App گوگل اسکریپت متصل شد
+  // =========================================================================
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw6cYWkJjaO_7tCgOTszqGa0h0YQu42Nqxqz8g-UtxGGvf9hiE7r34U5pXWt6hL8eJ0/exec";
+
+  // =========================================================================
+  // داده‌های پرسشنامه‌ها
+  // =========================================================================
+  const LIKERT_5 = [
+    { v: 1, t: "بسیار کم" },
+    { v: 2, t: "کم" },
+    { v: 3, t: "متوسط" },
+    { v: 4, t: "زیاد" },
+    { v: 5, t: "بسیار زیاد" }
+  ];
+
+  const PROB_5 = [
+    { v: 1, t: "بسیار نادر" },
+    { v: 2, t: "کم" },
+    { v: 3, t: "متوسط" },
+    { v: 4, t: "زیاد" },
+    { v: 5, t: "بسیار پرتکرار" }
+  ];
+
+  const SEV_5 = [
+    { v: 1, t: "جزئی" },
+    { v: 2, t: "خفیف" },
+    { v: 3, t: "متوسط" },
+    { v: 4, t: "شدید" },
+    { v: 5, t: "فاجعه‌بار/فوتی" }
+  ];
+
+  const AHP_PAIRS = [
+    { id: "AHP_Occ_vs_Sev", right: "احتمال وقوع (Occurrence)", left: "شدت پیامد (Severity)" },
+    { id: "AHP_Occ_vs_Det", right: "احتمال وقوع (Occurrence)", left: "قابلیت کشف (Detectability)" },
+    { id: "AHP_Sev_vs_Det", right: "شدت پیامد (Severity)", left: "قابلیت کشف (Detectability)" }
+  ];
+
+  const CSRI_HAZARDS = [
+    { code: "H01", type: "آشکار", desc: "لبه باز و بدون حفاظ (اختلاف ارتفاع)" },
+    { code: "H02", type: "آشکار", desc: "داربست ناایمن و فاقد حفاظت مناسب" },
+    { code: "H03", type: "آشکار", desc: "نبود تجهیزات حفاظت فردی (PPE) هنگام کار" },
+    { code: "H04", type: "آشکار", desc: "مسیر عبور مسدود شده با مصالح یا تجهیزات" },
+    { code: "H05", type: "نیمه‌آشکار", desc: "محدوده خطر سقوط اجسام از ارتفاع" },
+    { code: "H06", type: "نیمه‌آشکار", desc: "نردبان نامناسب یا نصب شده به شکل ناایمن" },
+    { code: "H07", type: "نیمه‌آشکار", desc: "کابل برق آسیب‌دیده و لخت شده در معرض تماس روی کف کارگاه" },
+    { code: "H08", type: "نیمه‌آشکار", desc: "انباشت یا چیدمان ناپایدار و نامناسب مصالح" },
+    { code: "H09", type: "ترکیبی", desc: "کابل برق در معرض تماس + سطح خیس / آب روی کف" },
+    { code: "H10", type: "ترکیبی", desc: "منبع خطر الکتریکی + حضور کارگر در مجاورت آن" },
+    { code: "H11", type: "مکانیکی / برخورد", desc: "ماشین‌آلات سنگین (بیل مکانیکی) و خطر مجاورت / نقطه کور فعالیت" },
+    { code: "H12", type: "ترکیبی", desc: "چند مخاطره هم‌زمان (گذرگاه موقت ناایمن + میلگرد بدون حفاظ + پروژکتور کارگاهی)" }
+  ];
+
+  const SCENES_2D = [
+    {
+      code: "H01", num: 1,
+      q1: [
+        "خطر سقوط از ارتفاع به دلیل لبه بدون حفاظ",
+        "خطر برق‌گرفتگی در محل کار",
+        "خطر برخورد با ماشین‌آلات سنگین",
+        "خطر خاصی در این تصویر وجود ندارد"
+      ],
+      q3: [
+        "فاصله گرفتن از لبه و گزارش به سرپرست",
+        "ادامه کار در کنار لبه با احتیاط",
+        "نزدیک شدن به لبه برای بررسی دقیق‌تر",
+        "بی‌توجهی و عبور از کنار آن"
+      ]
+    },
+    {
+      code: "H02", num: 2,
+      q1: [
+        "خطر برق‌گرفتگی از تجهیزات برقی",
+        "خطر ریزش یا سقوط از داربست ناایمن",
+        "خطر آتش‌سوزی مواد شیمیایی",
+        "خطر خاصی در این تصویر وجود ندارد"
+      ],
+      q3: [
+        "ادامه کار روی داربست با احتیاط",
+        "عدم استفاده از داربست و اعلام نقص آن",
+        "نزدیک شدن و تکان دادن داربست برای تست",
+        "بی‌توجهی و عبور از کنار آن"
+      ]
+    },
+    {
+      code: "H03", num: 3,
+      q1: [
+        "خطر مسدود شدن راه خروج",
+        "خطر نشت گاز در محیط",
+        "خطر آسیب فردی به دلیل نبود تجهیزات ایمنی (PPE)",
+        "خطر خاصی در این تصویر وجود ندارد"
+      ],
+      q3: [
+        "شروع سریع کار برای جلوگیری از تأخیر",
+        "ادامه کار بدون تجهیزات ولی با احتیاط",
+        "توقف کار و تهیه/استفاده از PPE پیش از ورود",
+        "بی‌توجهی به تجهیزات ایمنی"
+      ]
+    },
+    {
+      code: "H04", num: 4,
+      q1: [
+        "خطر زمین خوردن و لغزش به دلیل مسیر مسدود",
+        "خطر سقوط از ارتفاع بالا",
+        "خطر برق‌گرفتگی شدید",
+        "خطر خاصی در این تصویر وجود ندارد"
+      ],
+      q3: [
+        "عبور از روی مصالح با دقت",
+        "تغییر مسیر و گزارش یا رفع مانع",
+        "ادامه حرکت بدون تغییر مسیر",
+        "بی‌توجهی و رها کردن مسیر به همین شکل"
+      ]
+    },
+    {
+      code: "H05", num: 5,
+      q1: [
+        "خطر برق‌گرفتگی از کف زمین",
+        "خطر سقوط اجسام از ارتفاع روی افراد پایین",
+        "خطر لغزش روی سطح خیس",
+        "خطر خاصی در این تصویر وجود ندارد"
+      ],
+      q3: [
+        "خروج فوری از محدوده زیرین و هشداردهی",
+        "ایستادن زیر محدوده و نگاه کردن به بالا",
+        "ادامه کار در همان نقطه با احتیاط",
+        "بی‌توجهی و عبور از زیر بار"
+      ]
+    },
+    {
+      code: "H06", num: 6,
+      q1: [
+        "خطر مسمومیت تنفسی",
+        "خطر برخورد با جرثقیل",
+        "خطر سقوط به دلیل نردبان ناایمن یا نامناسب",
+        "خطر خاصی در این تصویر وجود ندارد"
+      ],
+      q3: [
+        "بالا رفتن سریع از نردبان",
+        "تکیه دادن نردبان به دیوار و ادامه کار",
+        "عدم صعود از نردبان و گزارش برای تعویض",
+        "بی‌توجهی به وضعیت نردبان"
+      ]
+    },
+    {
+      code: "H07", num: 7,
+      q1: [
+        "خطر برق‌گرفتگی ناشی از کابل برق آسیب‌دیده و لخت شده روی کف",
+        "خطر ریزش مصالح از بالا",
+        "خطر سقوط از داربست",
+        "خطر خاصی در این تصویر وجود ندارد"
+      ],
+      q3: [
+        "جابه‌جا کردن کابل با دست خالی",
+        "عدم تماس، فاصله گرفتن و گزارش به برق‌کار",
+        "عبور از روی کابل بدون توجه",
+        "پوشاندن کابل با خاک یا مصالح"
+      ]
+    },
+    {
+      code: "H08", num: 8,
+      q1: [
+        "خطر برق‌گرفتگی در کارگاه",
+        "خطر ریزش یا برخورد ناشی از چیدمان ناپایدار مصالح",
+        "خطر سقوط از نردبان",
+        "خطر خاصی در این تصویر وجود ندارد"
+      ],
+      q3: [
+        "فاصله گرفتن از توده مصالح و درخواست اصلاح چیدمان",
+        "تکیه دادن به مصالح هنگام استراحت",
+        "برداشتن مصالح از پایین توده",
+        "بی‌توجهی و کار کردن کنار توده مصالح"
+      ]
+    },
+    {
+      code: "H09", num: 9,
+      q1: [
+        "فقط خطر لغزش روی آب کف کارگاه",
+        "خطر برخورد با دیوار",
+        "خطر شدید برق‌گرفتگی ناشی از ترکیب کابل برق و آب",
+        "خطر خاصی در این تصویر وجود ندارد"
+      ],
+      q3: [
+        "عبور سریع از روی آب با کفش معمولی",
+        "کشیدن کابل به بیرون از آب با دست",
+        "عدم ورود به ناحیه خیس، قطع برق و گزارش فوری",
+        "بی‌توجهی و ادامه کار در کنار آب"
+      ]
+    },
+    {
+      code: "H10", num: 10,
+      q1: [
+        "خطر برق‌گرفتگی فوری برای کارگر حاضر در صحنه",
+        "خطر سقوط از نردبان",
+        "خطر مسدود شدن مسیر عبور",
+        "خطر خاصی در این تصویر وجود ندارد"
+      ],
+      q3: [
+        "هشدار فوری برای دور کردن کارگر از منبع برق",
+        "تماشا کردن بدون دخالت",
+        "نزدیک شدن به منبع برق برای کمک دستی",
+        "ادامه کار خود بدون اطلاع به کارگر"
+      ]
+    },
+    {
+      code: "H11", num: 11,
+      q1: [
+        "خطر سقوط اجسام از ارتفاع",
+        "خطر برخورد یا قرار گرفتن در شعاع حرکتی و نقطه کور ماشین‌آلات سنگین (بیل مکانیکی)",
+        "خطر برق‌گرفتگی از تابلو برق",
+        "خطر خاصی در این تصویر وجود ندارد"
+      ],
+      q3: [
+        "نزدیک شدن سریع از پشت دستگاه برای عبور",
+        "حفظ فاصله ایمن خارج از شعاع حرکتی و نقطه کور و هماهنگی با اپراتور",
+        "ایستادن کنار بیل مکانیکی بدون اطلاع اپراتور",
+        "بی‌توجهی و ادامه کار در کنار مسیر حرکت دستگاه"
+      ]
+    },
+    {
+      code: "H12", num: 12,
+      q1: [
+        "فقط یک خطر جزئی و قابل چشم‌پوشی",
+        "خطر نبود روشنایی کافی",
+        "وجود چند خطر هم‌زمان (گذرگاه موقت ناایمن، میلگردهای بدون حفاظ و پروژکتور در محدوده)",
+        "خطر خاصی در این تصویر وجود ندارد"
+      ],
+      q3: [
+        "عبور سریع از روی تخته‌های پل موقت",
+        "اصلاح فقط یکی از موارد و ادامه عبور",
+        "عدم عبور از گذرگاه ناایمن، دوری از میلگردهای بدون حفاظ و گزارش به تیم HSE",
+        "بی‌توجهی و ادامه تردد از روی تخته"
+      ]
+    }
+  ];
+
+  const SELF_ASSESS_2D = [
+    "پیش از این چقدر با بازی‌های کامپیوتری سه‌بعدی یا فناوری واقعیت مجازی (VR) آشنایی و سابقه کار داشته‌اید؟",
+    "چقدر مطمئن هستید که خطرات موجود در این ۱۲ تصویر را به درستی تشخیص داده و بهترین اقدام ایمنی را انتخاب کرده‌اید؟",
+    "به نظر شما تصاویر این آزمون چقدر واقعی و شبیه به شرایط و خطرات واقعی کارگاه‌های ساختمانی بود؟",
+    "درک تصاویر، خواندن سؤالات و پاسخ‌دهی به این آزمون چقدر برای شما ساده و قابل فهم بود؟",
+    "چقدر مایل هستید در آینده از چنین آزمون‌های تصویری برای آموزش ایمنی و یادگیری خطرات کارگاه استفاده شود؟"
+  ];
+
+  const SELF_ASSESS_VR = [
+    "پیش از این چقدر با بازی‌های کامپیوتری سه‌بعدی یا فناوری واقعیت مجازی (VR) آشنایی و سابقه کار داشته‌اید؟",
+    "چقدر مطمئن هستید که خطرات موجود در این ۱۲ صحنه واقعیت مجازی را به درستی تشخیص داده و بهترین اقدام ایمنی را انتخاب کرده‌اید؟",
+    "به نظر شما محیط و صحنه‌های واقعیت مجازی این آزمون چقدر واقعی و شبیه به شرایط و خطرات واقعی کارگاه‌های ساختمانی بود؟",
+    "درک صحنه‌ها، خواندن سؤالات و پاسخ‌دهی به این آزمون چقدر برای شما ساده و قابل فهم بود؟",
+    "چقدر مایل هستید در آینده از چنین آزمون‌های واقعیت مجازی برای آموزش ایمنی و یادگیری خطرات کارگاه استفاده شود؟"
+  ];
+
+  // =========================================================================
+  // وضعیت اپلیکیشن
+  // =========================================================================
+  let startTime = Date.now();
+  let formState = {};
+  let currentStep = 0;
+  let activeForm = null;
+
+  const app = document.getElementById("app");
+  const topbar = document.getElementById("topbar");
+  const topbarTitle = document.getElementById("topbar-title");
+  const progressBar = document.getElementById("progress-bar");
+  const progressText = document.getElementById("progress-text");
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.style.display = "block";
+    setTimeout(() => (t.style.display = "none"), 2600);
+  }
+
+  function openLightbox(src) {
+    document.getElementById("lightbox-img").src = src;
+    document.getElementById("lightbox").classList.add("open");
+  }
+  function closeLightbox() {
+    document.getElementById("lightbox").classList.remove("open");
+  }
+
+  function updateProgress(step, total, title) {
+    topbar.style.display = "block";
+    topbarTitle.textContent = title;
+    const pct = Math.round(((step + 1) / total) * 100);
+    progressBar.style.width = pct + "%";
+    progressText.textContent = `${step + 1} از ${total}`;
+  }
+
+  function copyDirectLink(formKey) {
+    const url = new URL(window.location.href);
+    url.searchParams.set("form", formKey);
+    navigator.clipboard.writeText(url.toString()).then(() => {
+      showToast("لینک مستقیم کپی شد!");
+    });
+  }
+
+  function goToForm(formKey) {
+    const url = new URL(window.location.href);
+    url.searchParams.set("form", formKey);
+    window.history.pushState({}, "", url);
+    initRouter();
+  }
+
+  function goHome() {
+    const url = new URL(window.location.href);
+    url.searchParams.delete("form");
+    window.history.pushState({}, "", url);
+    initRouter();
+  }
+
+  // =========================================================================
+  // صفحه اصلی (پورتال پژوهشگر)
+  // =========================================================================
+  function renderPortal() {
+    topbar.style.display = "none";
+    app.innerHTML = `
+      <div class="card hero">
+        <span class="badge">پورتال پژوهشگر | ایمنی ساخت‌وساز و واقعیت مجازی</span>
+        <h1>سامانه آنلاین پرسشنامه‌های تحقیقاتی</h1>
+        <p class="subtitle">برای ارسال هر پرسشنامه به گروه هدف، روی «کپی لینک مستقیم» بزنید تا شرکت‌کننده مستقیماً وارد همان فرم شود.</p>
+      </div>
+
+      ${SCRIPT_URL.includes("PASTE_YOUR") ? `
+        <div class="alert alert-info">
+          <strong>حالت پیش‌نمایش فعال است:</strong> هنوز لینک گوگل اسکریپت (<code>SCRIPT_URL</code>) در کد قرار داده نشده است. پس از تکمیل فرم‌ها می‌توانید خروجی JSON را برای تست دانلود کنید.
+        </div>
+      ` : ""}
+
+      <div class="portal-grid">
+        <div class="portal-card">
+          <div>
+            <span class="badge">پرسشنامه ۱</span>
+            <h3>ارزیابی خبرگان (Fuzzy AHP & CSRI)</h3>
+            <p>مقایسه زوجی معیارهای ریسک و امتیازدهی مبنا به ۱۲ مخاطره کارگاهی ویژه مهندسان و مدیران HSE.</p>
+          </div>
+          <div class="portal-actions">
+            <button class="btn btn-primary btn-sm" onclick="goToForm('experts')">باز کردن فرم</button>
+            <button class="btn btn-outline btn-sm" onclick="copyDirectLink('experts')">کپی لینک مستقیم</button>
+          </div>
+        </div>
+
+        <div class="portal-card">
+          <div>
+            <span class="badge">پرسشنامه ۲</span>
+            <h3>آزمون تصویری دوبعدی (۱۲ صحنه)</h3>
+            <p>تشخیص خطر، سطح ریسک و اقدام ایمنی بر اساس ۱۲ تصویر کارگاهی همراه با خودارزیابی پایانی.</p>
+          </div>
+          <div class="portal-actions">
+            <button class="btn btn-primary btn-sm" onclick="goToForm('2d')">باز کردن فرم</button>
+            <button class="btn btn-outline btn-sm" onclick="copyDirectLink('2d')">کپی لینک مستقیم</button>
+          </div>
+        </div>
+
+        <div class="portal-card">
+          <div>
+            <span class="badge">پرسشنامه ۳</span>
+            <h3>خودارزیابی واقعیت مجازی (VR)</h3>
+            <p>فرم کوتاه مشخصات و ۵ سؤال خودارزیابی ویژه شرکت‌کنندگان پس از اتمام آزمون در محیط VR.</p>
+          </div>
+          <div class="portal-actions">
+            <button class="btn btn-primary btn-sm" onclick="goToForm('vr')">باز کردن فرم</button>
+            <button class="btn btn-outline btn-sm" onclick="copyDirectLink('vr')">کپی لینک مستقیم</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // =========================================================================
+  // کامپوننت‌های کمکی رندر فرم
+  // =========================================================================
+  function renderRadioGroup(name, options, selectedVal, grid = false) {
+    return `<div class="${grid ? 'options-grid' : 'options-list'}">
+      ${options.map((opt) => {
+        const val = typeof opt === "object" ? opt.v : opt;
+        const label = typeof opt === "object" ? opt.t : opt;
+        const checked = String(selectedVal) === String(val) ? "checked" : "";
+        return `
+          <label class="opt-card">
+            <input type="radio" name="${name}" value="${val}" ${checked} onchange="formState['${name}'] = this.value" />
+            <span>${label}</span>
+          </label>
+        `;
+      }).join("")}
+    </div>`;
+  }
+
+  function renderLikert(name, scaleArr, selectedVal) {
+    return `<div class="likert-row">
+      ${scaleArr.map(item => {
+        const checked = String(selectedVal) === String(item.v) ? "checked" : "";
+        return `
+          <label class="likert-btn">
+            <input type="radio" name="${name}" value="${item.v}" ${checked} onchange="formState['${name}'] = Number(this.value)" />
+            <span class="num">${item.v}</span>
+            <span>${item.t}</span>
+          </label>
+        `;
+      }).join("")}
+    </div>`;
+  }
+
+  function showError(msg) {
+    const el = document.getElementById("form-error");
+    if (el) {
+      el.textContent = msg;
+      el.style.display = "block";
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }
+
+  // =========================================================================
+  // پرسشنامه ۱: خبرگان (Experts - Fuzzy AHP & CSRI)
+  // =========================================================================
+  function renderExperts() {
+    const totalSteps = 3;
+    updateProgress(currentStep, totalSteps, "پرسشنامه خبرگان (Fuzzy AHP & CSRI)");
+    let html = `<div id="form-error" class="alert alert-error"></div>`;
+
+    if (currentStep === 0) {
+      html += `
+        <div class="card hero" style="text-align:right; padding:26px;">
+          <span class="badge">پرسشنامه شماره ۱</span>
+          <h1>ارزیابی خبرگان ایمنی ساخت‌وساز</h1>
+          <p class="subtitle">پژوهشگر/مهندس گرامی با سلام و احترام؛ این پرسشنامه بخشی از یک پژوهش علمی در حوزه ارزیابی ریسک و رفتار ایمنی در کارگاه‌های ساختمانی با استفاده از فناوری واقعیت مجازی و همزاد دیجیتال است. پاسخ‌های شما صرفاً برای استخراج وزن‌های ریاضی معیارهای ایمنی و تعیین سطح ریسک مبنا به کار می‌رود و کاملاً محرمانه تحلیل خواهد شد.</p>
+        </div>
+
+        <div class="card">
+          <h2>بخش الف: مشخصات حرفه‌ای خبره</h2>
+          <div class="field">
+            <label class="q-label">سمت شغلی فعلی <span class="req">*</span></label>
+            ${renderRadioGroup("role", ["افسر / مدیر HSE", "سرپرست کارگاه", "مهندس ناظر / مجری", "سایر"], formState.role, true)}
+          </div>
+          <div class="field">
+            <label class="q-label">سابقه کار اجرایی <span class="req">*</span></label>
+            ${renderRadioGroup("experience", ["کمتر از ۵ سال", "۵ تا ۱۰ سال", "۱۰ تا ۱۵ سال", "بیش از ۱۵ سال"], formState.experience, true)}
+          </div>
+          <div class="field">
+            <label class="q-label">آخرین مدرک تحصیلی <span class="req">*</span></label>
+            ${renderRadioGroup("education", ["کاردانی", "کارشناسی", "کارشناسی ارشد", "دکتری"], formState.education, true)}
+          </div>
+          <div class="nav-actions">
+            <span></span>
+            <button class="btn btn-primary" onclick="nextExpertsStep()">مرحله بعد: مقایسه زوجی معیارها ←</button>
+          </div>
+        </div>
+      `;
+    } else if (currentStep === 1) {
+      const scaleValues = [
+        { v: 5, label: "۵" }, { v: 4, label: "۴" }, { v: 3, label: "۳" }, { v: 2, label: "۲" },
+        { v: 1, label: "۱", mid: true },
+        { v: -2, label: "۲" }, { v: -3, label: "۳" }, { v: -4, label: "۴" }, { v: -5, label: "۵" }
+      ];
+
+      html += `
+        <div class="card">
+          <h2>بخش ب: مقایسه زوجی معیارهای کلان ارزیابی ریسک (Fuzzy AHP)</h2>
+          <p class="subtitle" style="margin-bottom:18px;">
+            در هر سطر دو معیار مقایسه شده‌اند. اگر معیار سمت <strong>راست</strong> مهم‌تر است عددی در سمت راست ۱، اگر معیار سمت <strong>چپ</strong> مهم‌تر است عددی در سمت چپ ۱، و اگر هر دو اهمیت یکسان دارند عدد <strong>۱</strong> را انتخاب کنید.<br>
+            <small>مقیاس: ۱=اهمیت برابر | ۲=کمی مهم‌تر | ۳=مهم‌تر | ۴=بسیار مهم‌تر | ۵=کاملاً مهم‌تر</small>
+          </p>
+
+          ${AHP_PAIRS.map(pair => `
+            <div class="ahp-card">
+              <div class="ahp-headers">
+                <span class="ahp-side">${pair.right}</span>
+                <span style="color:var(--muted); font-size:0.8rem;">در برابر</span>
+                <span class="ahp-side">${pair.left}</span>
+              </div>
+              <div class="ahp-scale">
+                ${scaleValues.map(s => {
+                  const checked = String(formState[pair.id]) === String(s.v) ? "checked" : "";
+                  return `
+                    <label class="ahp-cell ${s.mid ? 'mid' : ''}">
+                      <input type="radio" name="${pair.id}" value="${s.v}" ${checked} onchange="formState['${pair.id}'] = Number(this.value)" />
+                      <span>${s.label}</span>
+                    </label>
+                  `;
+                }).join("")}
+              </div>
+              <div class="ahp-legend">← به نفع ${pair.left} &nbsp;|&nbsp; برابر (۱) &nbsp;|&nbsp; به نفع ${pair.right} →</div>
+            </div>
+          `).join("")}
+
+          <div class="nav-actions">
+            <button class="btn btn-outline" onclick="currentStep=0; renderExperts(); window.scrollTo(0,0);">→ مرحله قبل</button>
+            <button class="btn btn-primary" onclick="nextExpertsStep()">مرحله بعد: امتیازدهی ۱۲ مخاطره ←</button>
+          </div>
+        </div>
+      `;
+    } else if (currentStep === 2) {
+      html += `
+        <div class="card">
+          <h2>بخش ج: امتیازدهی مبنا به ۱۲ مخاطره کارگاهی (مدل CSRI)</h2>
+          <p class="subtitle" style="margin-bottom:18px;">لطفاً برای هر یک از ۱۲ مخاطره زیر بر اساس تجربه کارگاهی خود، امتیاز <strong>احتمال وقوع</strong> و <strong>شدت پیامد</strong> را از ۱ تا ۵ انتخاب نمایید.</p>
+
+          ${CSRI_HAZARDS.map(h => `
+            <div class="csri-item">
+              <div class="csri-head">
+                <span class="code-tag">${h.code}</span>
+                <span class="type-tag">${h.type}</span>
+              </div>
+              <div class="csri-desc">${h.desc}</div>
+              <div class="csri-sublabel">احتمال وقوع (Probability) <span class="req">*</span></div>
+              ${renderLikert(`${h.code}_Prob`, PROB_5, formState[`${h.code}_Prob`])}
+              <div class="csri-sublabel" style="margin-top:14px;">شدت پیامد (Severity) <span class="req">*</span></div>
+              ${renderLikert(`${h.code}_Sev`, SEV_5, formState[`${h.code}_Sev`])}
+            </div>
+          `).join("")}
+
+          <div class="nav-actions">
+            <button class="btn btn-outline" onclick="currentStep=1; renderExperts(); window.scrollTo(0,0);">→ مرحله قبل</button>
+            <button id="submit-btn" class="btn btn-primary" onclick="submitExperts()">ثبت نهایی پرسشنامه ✓</button>
+          </div>
+        </div>
+      `;
+    }
+    app.innerHTML = html;
+  }
+
+  function nextExpertsStep() {
+    if (currentStep === 0) {
+      if (!formState.role || !formState.experience || !formState.education) {
+        return showError("لطفاً تمام مشخصات حرفه‌ای را تکمیل کنید.");
+      }
+      currentStep = 1;
+    } else if (currentStep === 1) {
+      for (const p of AHP_PAIRS) {
+        if (formState[p.id] === undefined) {
+          return showError("لطفاً هر ۳ مقایسه زوجی را علامت بزنید.");
+        }
+      }
+      currentStep = 2;
+    }
+    renderExperts();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function submitExperts() {
+    for (const h of CSRI_HAZARDS) {
+      if (!formState[`${h.code}_Prob`] || !formState[`${h.code}_Sev`]) {
+        return showError(`لطفاً احتمال وقوع و شدت پیامد مخاطره ${h.code} را کامل کنید.`);
+      }
+    }
+    sendData("Experts", formState);
+  }
+
+  // =========================================================================
+  // پرسشنامه ۲: آزمون تصویری دوبعدی (2D_Test)
+  // =========================================================================
+  function render2D() {
+    const totalSteps = 14;
+    updateProgress(currentStep, totalSteps, "آزمون تصویری ایمنی کارگاه (۱۲ صحنه)");
+    let html = `<div id="form-error" class="alert alert-error"></div>`;
+
+    if (currentStep === 0) {
+      html += `
+        <div class="card hero" style="text-align:right; padding:26px;">
+          <span class="badge">پرسشنامه شماره ۲</span>
+          <h1>آزمون تصویری تشخیص خطرات کارگاه ساختمانی</h1>
+          <p class="subtitle">همکار گرامی؛ در مراحل بعدی ۱۲ تصویر از صحنه‌های کارگاهی نمایش داده می‌شود. لطفاً به هر تصویر با دقت نگاه کرده و به ۴ سؤال آن پاسخ دهید. نیازی به نوشتن نام و نام خانوادگی نیست.</p>
+        </div>
+
+        <div class="card">
+          <h2>مشخصات فردی و شغلی</h2>
+          <div class="grid-2">
+            <div class="field">
+              <label class="q-label">کد پاسخ‌دهنده (ویژه پژوهشگر)</label>
+              <input type="text" placeholder="مثلاً P-01" value="${formState.participant_code || ''}" oninput="formState.participant_code = this.value" />
+            </div>
+            <div class="field">
+              <label class="q-label">سن (سال) <span class="req">*</span></label>
+              <input type="number" min="15" max="85" placeholder="مثلاً ۳۲" value="${formState.age || ''}" oninput="formState.age = this.value" />
+            </div>
+            <div class="field">
+              <label class="q-label">سابقه کار در کارگاه (سال) <span class="req">*</span></label>
+              <input type="number" min="0" max="60" placeholder="مثلاً ۶" value="${formState.work_exp || ''}" oninput="formState.work_exp = this.value" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="q-label">تخصص / شغل <span class="req">*</span></label>
+            ${renderRadioGroup("job", ["کارگر ساده", "بنا", "قالب‌بند / آرماتوربند", "برق‌کار", "تأسیسات", "استادکار", "تکنسین", "سایر"], formState.job, true)}
+          </div>
+
+          <div class="field">
+            <label class="q-label">آیا تاکنون دوره آموزشی ایمنی کارگاه (HSE) گذرانده‌اید؟ <span class="req">*</span></label>
+            ${renderRadioGroup("hse_course", ["بله", "خیر"], formState.hse_course, true)}
+          </div>
+
+          <div class="nav-actions">
+            <span></span>
+            <button class="btn btn-primary" onclick="next2DStep()">شروع آزمون (صحنه ۱) ←</button>
+          </div>
+        </div>
+      `;
+    } else if (currentStep >= 1 && currentStep <= 12) {
+      const sc = SCENES_2D[currentStep - 1];
+      const imgPath = `images/${sc.code}.jpg`;
+
+      html += `
+        <div class="card">
+          <div class="csri-head" style="margin-bottom:14px;">
+            <h2 style="margin:0;">صحنه ${sc.num} از ۱۲</h2>
+            <span class="code-tag">کد تصویر: ${sc.code}</span>
+          </div>
+
+          <div class="scene-img-wrap" onclick="openLightbox('${imgPath}')">
+            <img src="${imgPath}" alt="صحنه ${sc.code}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="img-fallback" style="display:none;">
+              تصویر <code>${imgPath}</code> یافت نشد.<br/>
+              <small>فایل‌های H01.jpg تا H12.jpg را در پوشه images کنار index.html قرار دهید.</small>
+            </div>
+            <span class="zoom-hint">🔍 برای بزرگ‌نمایی کلیک کنید</span>
+          </div>
+
+          <div class="field">
+            <label class="q-label">۱. در این صحنه چه خطری مشاهده می‌کنید؟ <span class="req">*</span></label>
+            ${renderRadioGroup(`${sc.code}_Q1`, sc.q1.map((t, i) => ({ v: i + 1, t })), formState[`${sc.code}_Q1`])}
+          </div>
+
+          <div class="field">
+            <label class="q-label">۲. سطح خطر این موقعیت را چگونه ارزیابی می‌کنید؟ <span class="req">*</span></label>
+            ${renderLikert(`${sc.code}_Q2`, LIKERT_5, formState[`${sc.code}_Q2`])}
+          </div>
+
+          <div class="field">
+            <label class="q-label">۳. در صورت مواجهه با این صحنه در کارگاه، اولین اقدام شما چیست؟ <span class="req">*</span></label>
+            ${renderRadioGroup(`${sc.code}_Q3`, sc.q3.map((t, i) => ({ v: i + 1, t })), formState[`${sc.code}_Q3`])}
+          </div>
+
+          <div class="field">
+            <label class="q-label">۴. آیا از قبل با این خطر آشنا بوده‌اید؟ <span class="req">*</span></label>
+            ${renderRadioGroup(`${sc.code}_Q4`, ["بله", "خیر", "مطمئن نیستم"], formState[`${sc.code}_Q4`], true)}
+          </div>
+
+          <div class="nav-actions">
+            <button class="btn btn-outline" onclick="currentStep--; render2D(); window.scrollTo(0,0);">→ صحنه قبل</button>
+            <button class="btn btn-primary" onclick="next2DStep()">${currentStep === 12 ? "مرحله آخر: خودارزیابی ←" : `صحنه بعدی (${sc.num + 1}) ←`}</button>
+          </div>
+        </div>
+      `;
+    } else if (currentStep === 13) {
+      html += `
+        <div class="card">
+          <h2>بخش پایانی: سؤالات خودارزیابی</h2>
+          <p class="subtitle" style="margin-bottom:20px;">لطفاً میزان موافقت یا ارزیابی خود را برای هر مورد از ۱ (بسیار کم) تا ۵ (بسیار زیاد) مشخص کنید.</p>
+
+          ${SELF_ASSESS_2D.map((q, idx) => `
+            <div class="field">
+              <label class="q-label">${idx + 1}. ${q} <span class="req">*</span></label>
+              ${renderLikert(`SelfAssess_${idx + 1}`, LIKERT_5, formState[`SelfAssess_${idx + 1}`])}
+            </div>
+          `).join("")}
+
+          <div class="nav-actions">
+            <button class="btn btn-outline" onclick="currentStep=12; render2D(); window.scrollTo(0,0);">→ بازگشت به صحنه ۱۲</button>
+            <button id="submit-btn" class="btn btn-primary" onclick="submit2D()">ثبت نهایی آزمون ✓</button>
+          </div>
+        </div>
+      `;
+    }
+
+    app.innerHTML = html;
+  }
+
+  function next2DStep() {
+    if (currentStep === 0) {
+      if (!formState.age || formState.work_exp === undefined || formState.work_exp === "" || !formState.job || !formState.hse_course) {
+        return showError("لطفاً تمام فیلدهای ستاره‌دار مشخصات فردی را تکمیل کنید.");
+      }
+      currentStep = 1;
+    } else if (currentStep >= 1 && currentStep <= 12) {
+      const code = SCENES_2D[currentStep - 1].code;
+      if (!formState[`${code}_Q1`] || !formState[`${code}_Q2`] || !formState[`${code}_Q3`] || !formState[`${code}_Q4`]) {
+        return showError("لطفاً به هر ۴ سؤال این صحنه پاسخ دهید.");
+      }
+      currentStep++;
+    }
+    render2D();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function submit2D() {
+    for (let i = 1; i <= 5; i++) {
+      if (!formState[`SelfAssess_${i}`]) {
+        return showError(`لطفاً به سؤال شماره ${i} خودارزیابی پاسخ دهید.`);
+      }
+    }
+    sendData("2D_Test", formState);
+  }
+
+  // =========================================================================
+  // پرسشنامه ۳: خودارزیابی واقعیت مجازی (VR_SelfAssess)
+  // =========================================================================
+  function renderVR() {
+    updateProgress(0, 1, "پرسشنامه خودارزیابی واقعیت مجازی (VR)");
+    app.innerHTML = `
+      <div id="form-error" class="alert alert-error"></div>
+      <div class="card hero" style="text-align:right; padding:26px;">
+        <span class="badge">پرسشنامه شماره ۳ | گروه واقعیت مجازی</span>
+        <h1>برگه پاسخ‌نامه و خودارزیابی آزمون VR</h1>
+        <p class="subtitle">همکار گرامی، لطفاً پس از اتمام آزمون در محیط واقعیت مجازی، مشخصات زیر و ۵ سؤال خودارزیابی را تکمیل نمایید.</p>
+      </div>
+
+      <div class="card">
+        <h2>مشخصات پاسخ‌دهنده</h2>
+        <div class="grid-2">
+          <div class="field">
+            <label class="q-label">کد پاسخ‌دهنده (ویژه پژوهشگر)</label>
+            <input type="text" placeholder="مثلاً VR-01" value="${formState.participant_code || ''}" oninput="formState.participant_code = this.value" />
+          </div>
+          <div class="field">
+            <label class="q-label">سن (سال) <span class="req">*</span></label>
+            <input type="number" min="15" max="85" placeholder="مثلاً ۳۰" value="${formState.age || ''}" oninput="formState.age = this.value" />
+          </div>
+          <div class="field">
+            <label class="q-label">سابقه کار در کارگاه (سال) <span class="req">*</span></label>
+            <input type="number" min="0" max="60" placeholder="مثلاً ۵" value="${formState.work_exp || ''}" oninput="formState.work_exp = this.value" />
+          </div>
+          <div class="field">
+            <label class="q-label">تخصص / شغل <span class="req">*</span></label>
+            <input type="text" placeholder="مثلاً آرماتوربند، بنا، کارگر ساده..." value="${formState.job || ''}" oninput="formState.job = this.value" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="q-label">آیا تاکنون دوره آموزشی ایمنی کارگاه (HSE) گذرانده‌اید؟ <span class="req">*</span></label>
+          ${renderRadioGroup("hse_course", ["بله", "خیر"], formState.hse_course, true)}
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>سؤالات خودارزیابی</h2>
+        ${SELF_ASSESS_VR.map((q, idx) => `
+          <div class="field">
+            <label class="q-label">${idx + 1}. ${q} <span class="req">*</span></label>
+            ${renderLikert(`VR_SelfAssess_${idx + 1}`, LIKERT_5, formState[`VR_SelfAssess_${idx + 1}`])}
+          </div>
+        `).join("")}
+
+        <div class="nav-actions">
+          <span></span>
+          <button id="submit-btn" class="btn btn-primary" onclick="submitVR()">ثبت نهایی پرسشنامه ✓</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function submitVR() {
+    if (!formState.age || formState.work_exp === undefined || formState.work_exp === "" || !formState.job || !formState.hse_course) {
+      return showError("لطفاً مشخصات فردی را کامل وارد کنید.");
+    }
+    for (let i = 1; i <= 5; i++) {
+      if (!formState[`VR_SelfAssess_${i}`]) {
+        return showError(`لطفاً به سؤال شماره ${i} خودارزیابی پاسخ دهید.`);
+      }
+    }
+    sendData("VR_SelfAssess", formState);
+  }
+
+  // =========================================================================
+  // ارسال داده‌ها به Google Sheets
+  // =========================================================================
+  async function sendData(formType, dataObj) {
+    const btn = document.getElementById("submit-btn");
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "در حال ارسال اطلاعات...";
+    }
+
+    const payload = {
+      formType: formType,
+      duration_seconds: Math.round((Date.now() - startTime) / 1000),
+      ...dataObj
+    };
+
+    const isPreview = !SCRIPT_URL || SCRIPT_URL.includes("PASTE_YOUR");
+
+    if (!isPreview) {
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+      } catch (err) {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "ثبت نهایی پرسشنامه ✓";
+        }
+        return showError("خطا در اتصال به سرور. لطفاً اینترنت خود را بررسی کرده و دوباره تلاش کنید.");
+      }
+    }
+
+    topbar.style.display = "none";
+    window._lastPayload = payload;
+    app.innerHTML = `
+      <div class="card success-box">
+        <div class="success-icon">✓</div>
+        <h1>پاسخ شما با موفقیت ثبت شد</h1>
+        <p class="subtitle" style="margin: 12px 0 24px;">
+          از همکاری ارزشمند شما در این پژوهش علمی صمیمانه سپاسگزاریم.
+          ${isPreview ? "<br/><strong>(حالت پیش‌نمایش: لینک گوگل اسکریپت هنوز تنظیم نشده است)</strong>" : ""}
+        </p>
+        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+          ${isPreview ? `<button class="btn btn-outline" onclick="downloadLastJson()">دانلود خروجی تست (JSON)</button>` : ""}
+          <button class="btn btn-primary" onclick="location.reload()">تکمیل پرسشنامه جدید</button>
+        </div>
+      </div>
+    `;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function downloadLastJson() {
+    const blob = new Blob([JSON.stringify(window._lastPayload, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `${window._lastPayload.formType}_test.json`;
+    a.click();
+  }
+
+  // =========================================================================
+  // مسیریاب (Router)
+  // =========================================================================
+  function initRouter() {
+    const params = new URLSearchParams(window.location.search);
+    const f = params.get("form");
+    formState = {};
+    currentStep = 0;
+    startTime = Date.now();
+    activeForm = f;
+
+    if (f === "experts") renderExperts();
+    else if (f === "2d") render2D();
+    else if (f === "vr") renderVR();
+    else renderPortal();
+  }
+
+  window.addEventListener("popstate", initRouter);
+  initRouter();
+</script>
+</body>
+</html>
