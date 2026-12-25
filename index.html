@@ -951,6 +951,16 @@
             <small>مقیاس: ۱=اهمیت برابر | ۲=کمی مهم‌تر | ۳=مهم‌تر | ۴=بسیار مهم‌تر | ۵=کاملاً مهم‌تر</small>
           </p>
 
+          <div style="background: var(--primary-soft); border: 1px solid #ccfbf1; border-right: 4px solid var(--primary); border-radius: 12px; padding: 16px 18px; margin-bottom: 20px; font-size: 0.88rem; line-height: 1.8;">
+            <div style="font-weight: 700; color: var(--primary); margin-bottom: 8px;">راهنمای معیارها (منظور از هر معیار در تعیین اولویت یک خطر کارگاهی چیست؟):</div>
+            <ul style="margin: 0; padding-right: 18px; color: var(--text);">
+              <li style="margin-bottom: 6px;"><strong>احتمال وقوع:</strong> میزان تکرارپذیری و شانس رخ دادن حادثه در شرایط عادی کارگاه (مثلاً پرتکرار بودن لغزش در برابر نادر بودن سقوط جرثقیل).</li>
+              <li style="margin-bottom: 6px;"><strong>شدت پیامد:</strong> میزان آسیب جانی یا مالی در صورت وقوع حادثه (مثلاً جراحت جزئی در برابر قطع عضو یا فوت).</li>
+              <li><strong>قابلیت کشف:</strong> میزان آشکار یا پنهان بودن خطر برای کارگر پیش از وقوع حادثه (خطرهای پنهان و غافلگیرکننده مثل کابل لخت زیر آب، قابلیت کشف پایینی دارند).</li>
+            </ul>
+          </div>
+
+
           ${AHP_PAIRS.map(pair => `
             <div class="ahp-card">
               <div class="ahp-headers">
