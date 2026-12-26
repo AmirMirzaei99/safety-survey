@@ -20,6 +20,7 @@
       --primary-soft: #f0fdfa;
       --accent: #d97706;
       --danger: #dc2626;
+      --success: #16a34a;
       --radius: 16px;
       --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
     }
@@ -35,35 +36,32 @@
     }
 
     .container {
-      max-width: 820px;
+      max-width: 860px;
       margin: 0 auto;
       padding: 24px 16px;
     }
+    .container.wide { max-width: 1080px; }
 
     /* Header & Progress */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 12px 16px;
       display: none;
     }
     .topbar-inner {
-      max-width: 820px;
+      max-width: 860px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
     }
-    .topbar-title {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--text);
-    }
+    .topbar-title { font-size: 0.92rem; font-weight: 700; color: var(--text); }
     .progress-wrap {
       flex: 1;
       max-width: 260px;
@@ -79,12 +77,7 @@
       border-radius: 99px;
       transition: width 0.35s ease;
     }
-    .progress-text {
-      font-size: 0.8rem;
-      color: var(--muted);
-      font-weight: 600;
-      white-space: nowrap;
-    }
+    .progress-text { font-size: 0.8rem; color: var(--muted); font-weight: 600; white-space: nowrap; }
 
     /* Cards */
     .card {
@@ -114,14 +107,14 @@
     h1 { font-size: 1.5rem; font-weight: 800; margin-bottom: 10px; line-height: 1.45; }
     h2 { font-size: 1.15rem; font-weight: 700; margin-bottom: 14px; color: var(--text); }
     h3 { font-size: 1rem; font-weight: 700; margin-bottom: 10px; }
-    .subtitle { color: var(--muted); font-size: 0.95rem; }
+    .subtitle { color: var(--muted); font-size: 0.94rem; }
 
     /* Portal Grid */
     .portal-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 16px;
-      margin-top: 24px;
+      margin-top: 20px;
     }
     .portal-card {
       background: var(--surface);
@@ -134,28 +127,16 @@
       gap: 16px;
       transition: transform 0.2s, border-color 0.2s;
     }
-    .portal-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--primary);
-    }
+    .portal-card:hover { transform: translateY(-2px); border-color: var(--primary); }
     .portal-card p { font-size: 0.88rem; color: var(--muted); }
     .portal-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
     /* Form Controls */
     .field { margin-bottom: 20px; }
-    .field label.q-label {
-      display: block;
-      font-weight: 600;
-      font-size: 0.96rem;
-      margin-bottom: 10px;
-    }
+    .field label.q-label { display: block; font-weight: 600; font-size: 0.96rem; margin-bottom: 10px; }
     .req { color: var(--danger); margin-right: 4px; }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-    }
-    input[type="text"], input[type="number"], select {
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    input[type="text"], input[type="number"], input[type="password"], select {
       width: 100%;
       padding: 12px 14px;
       border: 1.5px solid var(--border);
@@ -166,22 +147,11 @@
       color: var(--text);
       transition: border-color 0.2s;
     }
-    input:focus, select:focus {
-      outline: none;
-      border-color: var(--primary);
-    }
+    input:focus, select:focus { outline: none; border-color: var(--primary); }
 
     /* Radio Option Cards */
-    .options-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .options-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px;
-    }
+    .options-list { display: flex; flex-direction: column; gap: 10px; }
+    .options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
     .opt-card {
       position: relative;
       display: flex;
@@ -197,18 +167,10 @@
     }
     .opt-card:hover { border-color: #94a3b8; background: #f8fafc; }
     .opt-card input { accent-color: var(--primary); width: 18px; height: 18px; flex-shrink: 0; }
-    .opt-card:has(input:checked) {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-      font-weight: 600;
-    }
+    .opt-card:has(input:checked) { border-color: var(--primary); background: var(--primary-soft); font-weight: 600; }
 
     /* Likert 1-5 */
-    .likert-row {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-    }
+    .likert-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
     .likert-btn {
       display: flex;
       flex-direction: column;
@@ -225,46 +187,16 @@
       gap: 4px;
     }
     .likert-btn input { display: none; }
-    .likert-btn .num {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text);
-    }
+    .likert-btn .num { font-size: 1rem; font-weight: 700; color: var(--text); }
     .likert-btn:hover { border-color: #94a3b8; }
-    .likert-btn:has(input:checked) {
-      border-color: var(--primary);
-      background: var(--primary);
-      color: #fff;
-    }
+    .likert-btn:has(input:checked) { border-color: var(--primary); background: var(--primary); color: #fff; }
     .likert-btn:has(input:checked) .num { color: #fff; }
 
     /* AHP Matrix */
-    .ahp-card {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 16px;
-      background: #fcfdfd;
-    }
-    .ahp-headers {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 0.93rem;
-    }
-    .ahp-side {
-      padding: 6px 12px;
-      border-radius: 10px;
-      background: var(--surface-2);
-    }
-    .ahp-scale {
-      display: grid;
-      grid-template-columns: repeat(9, 1fr);
-      gap: 6px;
-    }
+    .ahp-card { border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px; background: #fcfdfd; }
+    .ahp-headers { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; font-weight: 700; font-size: 0.93rem; }
+    .ahp-side { padding: 6px 12px; border-radius: 10px; background: var(--surface-2); }
+    .ahp-scale { display: grid; grid-template-columns: repeat(9, 1fr); gap: 6px; }
     .ahp-cell {
       display: flex;
       flex-direction: column;
@@ -280,51 +212,14 @@
     }
     .ahp-cell input { display: none; }
     .ahp-cell.mid { background: #f8fafc; }
-    .ahp-cell:has(input:checked) {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-    .ahp-legend {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 8px;
-      text-align: center;
-    }
+    .ahp-cell:has(input:checked) { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .ahp-legend { font-size: 0.8rem; color: var(--muted); margin-top: 8px; text-align: center; }
 
     /* CSRI Hazard Row */
-    .csri-item {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 14px;
-      background: #fff;
-    }
-    .csri-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-    .code-tag {
-      font-family: monospace;
-      font-size: 0.85rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 8px;
-      background: var(--text);
-      color: #fff;
-    }
-    .type-tag {
-      font-size: 0.78rem;
-      padding: 3px 10px;
-      border-radius: 8px;
-      background: #fef3c7;
-      color: #92400e;
-      font-weight: 600;
-    }
+    .csri-item { border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 14px; background: #fff; }
+    .csri-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .code-tag { font-family: monospace; font-size: 0.85rem; font-weight: 700; padding: 3px 10px; border-radius: 8px; background: var(--text); color: #fff; }
+    .type-tag { font-size: 0.78rem; padding: 3px 10px; border-radius: 8px; background: #fef3c7; color: #92400e; font-weight: 600; }
     .csri-desc { font-weight: 600; font-size: 0.96rem; margin-bottom: 14px; }
     .csri-sublabel { font-size: 0.84rem; color: var(--muted); font-weight: 600; margin: 10px 0 6px; }
 
@@ -342,119 +237,86 @@
       align-items: center;
       justify-content: center;
     }
-    .scene-img-wrap img {
-      width: 100%;
-      max-height: 420px;
-      object-fit: contain;
-      display: block;
-    }
-    .zoom-hint {
-      position: absolute;
-      bottom: 10px;
-      left: 10px;
-      background: rgba(15, 23, 42, 0.75);
-      color: #fff;
-      font-size: 0.78rem;
-      padding: 4px 10px;
-      border-radius: 8px;
-    }
-    .img-fallback {
-      color: #cbd5e1;
-      text-align: center;
-      padding: 40px 20px;
-      font-size: 0.9rem;
-    }
+    .scene-img-wrap img { width: 100%; max-height: 420px; object-fit: contain; display: block; }
+    .zoom-hint { position: absolute; bottom: 10px; left: 10px; background: rgba(15, 23, 42, 0.75); color: #fff; font-size: 0.78rem; padding: 4px 10px; border-radius: 8px; }
+    .img-fallback { color: #cbd5e1; text-align: center; padding: 40px 20px; font-size: 0.9rem; }
 
-    /* Lightbox */
+    /* Lightbox & Modal */
     .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.92);
-      z-index: 200;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      cursor: zoom-out;
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.88); z-index: 200;
+      display: none; align-items: center; justify-content: center; padding: 20px;
     }
     .lightbox.open { display: flex; }
-    .lightbox img {
-      max-width: 96vw;
-      max-height: 92vh;
-      border-radius: 10px;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    .lightbox img { max-width: 96vw; max-height: 92vh; border-radius: 10px; box-shadow: 0 10px 40px rgba(0,0,0,0.5); cursor: zoom-out; }
+    .modal-box {
+      background: #fff; border-radius: var(--radius); max-width: 720px; width: 100%;
+      max-height: 85vh; overflow-y: auto; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.25);
     }
 
     /* Buttons */
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: 12px;
-      font-family: inherit;
-      font-size: 0.94rem;
-      font-weight: 600;
-      border: none;
-      cursor: pointer;
-      transition: all 0.15s;
-      text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 12px; font-family: inherit; font-size: 0.94rem;
+      font-weight: 600; border: none; cursor: pointer; transition: all 0.15s; text-decoration: none;
     }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-hover); }
     .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-dark { background: var(--text); color: #fff; }
+    .btn-dark:hover { background: #1e293b; }
     .btn-outline { background: #fff; color: var(--text); border: 1.5px solid var(--border); }
     .btn-outline:hover { background: var(--surface-2); }
     .btn-sm { padding: 8px 14px; font-size: 0.84rem; border-radius: 10px; }
 
-    .nav-actions {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-top: 24px;
-    }
-
-    .alert {
-      padding: 14px 16px;
-      border-radius: 12px;
-      font-size: 0.9rem;
-      margin-bottom: 16px;
-      display: none;
-    }
+    .nav-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 24px; }
+    .alert { padding: 14px 16px; border-radius: 12px; font-size: 0.9rem; margin-bottom: 16px; display: none; }
     .alert-error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
-    .alert-info { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; display: block; }
 
-    .success-box {
-      text-align: center;
-      padding: 44px 24px;
+    /* Admin Dashboard Styles */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .kpi-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+      box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 4px;
     }
+    .kpi-label { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-size: 1.7rem; font-weight: 800; color: var(--text); line-height: 1.2; }
+    .kpi-sub { font-size: 0.78rem; color: var(--primary); font-weight: 500; }
+
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+    .tab-btn {
+      padding: 9px 18px; border-radius: 10px; border: 1.5px solid var(--border);
+      background: #fff; font-family: inherit; font-size: 0.9rem; font-weight: 600;
+      color: var(--muted); cursor: pointer; transition: all 0.15s;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; text-align: right; }
+    th { background: var(--surface-2); padding: 11px 12px; font-weight: 700; color: var(--text); white-space: nowrap; border-bottom: 1px solid var(--border); }
+    td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f8fafc; }
+
+    .pill { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 0.78rem; font-weight: 700; }
+    .pill-green { background: #dcfce7; color: #166534; }
+    .pill-amber { background: #fef3c7; color: #92400e; }
+    .pill-red { background: #fee2e2; color: #991b1b; }
+
+    .bar-row { margin-bottom: 12px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 0.86rem; margin-bottom: 5px; gap: 10px; }
+    .bar-track { height: 10px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--primary); border-radius: 99px; }
+
+    .success-box { text-align: center; padding: 44px 24px; }
     .success-icon {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      background: #dcfce7;
-      color: #15803d;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2rem;
-      margin-bottom: 16px;
+      width: 68px; height: 68px; border-radius: 50%; background: #dcfce7; color: #15803d;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 2rem; margin-bottom: 16px;
     }
 
     .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--text);
-      color: #fff;
-      padding: 10px 20px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      z-index: 300;
-      display: none;
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+      background: var(--text); color: #fff; padding: 10px 20px; border-radius: 10px;
+      font-size: 0.88rem; z-index: 300; display: none;
     }
 
     @media (max-width: 600px) {
@@ -484,40 +346,31 @@
     <img id="lightbox-img" src="" alt="بزرگ‌نمایی تصویر" />
   </div>
 
+  <!-- Detail Modal for Admin -->
+  <div id="detail-modal" class="lightbox" onclick="if(event.target===this) closeDetailModal()">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 id="modal-title" style="margin:0;">جزئیات پاسخ</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeDetailModal()">بستن ✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div id="toast" class="toast"></div>
 
 <script>
-  // =========================================================================
-  // لینک Web App گوگل اسکریپت متصل شد
-  // =========================================================================
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw6cYWkJjaO_7tCgOTszqGa0h0YQu42Nqxqz8g-UtxGGvf9hiE7r34U5pXWt6hL8eJ0/exec";
 
-  // =========================================================================
-  // داده‌های پرسشنامه‌ها
-  // =========================================================================
   const LIKERT_5 = [
-    { v: 1, t: "بسیار کم" },
-    { v: 2, t: "کم" },
-    { v: 3, t: "متوسط" },
-    { v: 4, t: "زیاد" },
-    { v: 5, t: "بسیار زیاد" }
+    { v: 1, t: "بسیار کم" }, { v: 2, t: "کم" }, { v: 3, t: "متوسط" }, { v: 4, t: "زیاد" }, { v: 5, t: "بسیار زیاد" }
   ];
-
   const PROB_5 = [
-    { v: 1, t: "بسیار نادر" },
-    { v: 2, t: "کم" },
-    { v: 3, t: "متوسط" },
-    { v: 4, t: "زیاد" },
-    { v: 5, t: "بسیار پرتکرار" }
+    { v: 1, t: "بسیار نادر" }, { v: 2, t: "کم" }, { v: 3, t: "متوسط" }, { v: 4, t: "زیاد" }, { v: 5, t: "بسیار پرتکرار" }
   ];
-
   const SEV_5 = [
-    { v: 1, t: "جزئی" },
-    { v: 2, t: "خفیف" },
-    { v: 3, t: "متوسط" },
-    { v: 4, t: "شدید" },
-    { v: 5, t: "فاجعه‌بار/فوتی" }
+    { v: 1, t: "جزئی" }, { v: 2, t: "خفیف" }, { v: 3, t: "متوسط" }, { v: 4, t: "شدید" }, { v: 5, t: "فاجعه‌بار/فوتی" }
   ];
 
   const AHP_PAIRS = [
@@ -541,212 +394,98 @@
     { code: "H12", type: "ترکیبی", desc: "چند مخاطره هم‌زمان (گذرگاه موقت ناایمن + میلگرد بدون حفاظ + پروژکتور کارگاهی)" }
   ];
 
+  // کلید صحیح آزمون دوبعدی (شماره گزینه صحیح از ۱ تا ۴)
+  const ANSWER_KEY_2D = {
+    H01: { q1: 1, q3: 1 }, H02: { q1: 2, q3: 2 }, H03: { q1: 3, q3: 3 }, H04: { q1: 1, q3: 2 },
+    H05: { q1: 2, q3: 1 }, H06: { q1: 3, q3: 3 }, H07: { q1: 1, q3: 2 }, H08: { q1: 2, q3: 1 },
+    H09: { q1: 3, q3: 3 }, H10: { q1: 1, q3: 1 }, H11: { q1: 2, q3: 2 }, H12: { q1: 3, q3: 3 }
+  };
+
   const SCENES_2D = [
     {
       code: "H01", num: 1,
-      q1: [
-        "خطر سقوط از ارتفاع به دلیل لبه بدون حفاظ",
-        "خطر برق‌گرفتگی در محل کار",
-        "خطر برخورد با ماشین‌آلات سنگین",
-        "خطر خاصی در این تصویر وجود ندارد"
-      ],
-      q3: [
-        "فاصله گرفتن از لبه و گزارش به سرپرست",
-        "ادامه کار در کنار لبه با احتیاط",
-        "نزدیک شدن به لبه برای بررسی دقیق‌تر",
-        "بی‌توجهی و عبور از کنار آن"
-      ]
+      q1: ["خطر سقوط از ارتفاع به دلیل لبه بدون حفاظ", "خطر برق‌گرفتگی در محل کار", "خطر برخورد با ماشین‌آلات سنگین", "خطر خاصی در این تصویر وجود ندارد"],
+      q3: ["فاصله گرفتن از لبه و گزارش به سرپرست", "ادامه کار در کنار لبه با احتیاط", "نزدیک شدن به لبه برای بررسی دقیق‌تر", "بی‌توجهی و عبور از کنار آن"]
     },
     {
       code: "H02", num: 2,
-      q1: [
-        "خطر برق‌گرفتگی از تجهیزات برقی",
-        "خطر ریزش یا سقوط از داربست ناایمن",
-        "خطر آتش‌سوزی مواد شیمیایی",
-        "خطر خاصی در این تصویر وجود ندارد"
-      ],
-      q3: [
-        "ادامه کار روی داربست با احتیاط",
-        "عدم استفاده از داربست و اعلام نقص آن",
-        "نزدیک شدن و تکان دادن داربست برای تست",
-        "بی‌توجهی و عبور از کنار آن"
-      ]
+      q1: ["خطر برق‌گرفتگی از تجهیزات برقی", "خطر ریزش یا سقوط از داربست ناایمن", "خطر آتش‌سوزی مواد شیمیایی", "خطر خاصی در این تصویر وجود ندارد"],
+      q3: ["ادامه کار روی داربست با احتیاط", "عدم استفاده از داربست و اعلام نقص آن", "نزدیک شدن و تکان دادن داربست برای تست", "بی‌توجهی و عبور از کنار آن"]
     },
     {
       code: "H03", num: 3,
-      q1: [
-        "خطر مسدود شدن راه خروج",
-        "خطر نشت گاز در محیط",
-        "خطر آسیب فردی به دلیل نبود تجهیزات ایمنی (PPE)",
-        "خطر خاصی در این تصویر وجود ندارد"
-      ],
-      q3: [
-        "شروع سریع کار برای جلوگیری از تأخیر",
-        "ادامه کار بدون تجهیزات ولی با احتیاط",
-        "توقف کار و تهیه/استفاده از PPE پیش از ورود",
-        "بی‌توجهی به تجهیزات ایمنی"
-      ]
+      q1: ["خطر مسدود شدن راه خروج", "خطر نشت گاز در محیط", "خطر آسیب فردی به دلیل نبود تجهیزات ایمنی (PPE)", "خطر خاصی در این تصویر وجود ندارد"],
+      q3: ["شروع سریع کار برای جلوگیری از تأخیر", "ادامه کار بدون تجهیزات ولی با احتیاط", "توقف کار و تهیه/استفاده از PPE پیش از ورود", "بی‌توجهی به تجهیزات ایمنی"]
     },
     {
       code: "H04", num: 4,
-      q1: [
-        "خطر زمین خوردن و لغزش به دلیل مسیر مسدود",
-        "خطر سقوط از ارتفاع بالا",
-        "خطر برق‌گرفتگی شدید",
-        "خطر خاصی در این تصویر وجود ندارد"
-      ],
-      q3: [
-        "عبور از روی مصالح با دقت",
-        "تغییر مسیر و گزارش یا رفع مانع",
-        "ادامه حرکت بدون تغییر مسیر",
-        "بی‌توجهی و رها کردن مسیر به همین شکل"
-      ]
+      q1: ["خطر زمین خوردن و لغزش به دلیل مسیر مسدود", "خطر سقوط از ارتفاع بالا", "خطر برق‌گرفتگی شدید", "خطر خاصی در این تصویر وجود ندارد"],
+      q3: ["عبور از روی مصالح با دقت", "تغییر مسیر و گزارش یا رفع مانع", "ادامه حرکت بدون تغییر مسیر", "بی‌توجهی و رها کردن مسیر به همین شکل"]
     },
     {
       code: "H05", num: 5,
-      q1: [
-        "خطر برق‌گرفتگی از کف زمین",
-        "خطر سقوط اجسام از ارتفاع روی افراد پایین",
-        "خطر لغزش روی سطح خیس",
-        "خطر خاصی در این تصویر وجود ندارد"
-      ],
-      q3: [
-        "خروج فوری از محدوده زیرین و هشداردهی",
-        "ایستادن زیر محدوده و نگاه کردن به بالا",
-        "ادامه کار در همان نقطه با احتیاط",
-        "بی‌توجهی و عبور از زیر بار"
-      ]
+      q1: ["خطر برق‌گرفتگی از کف زمین", "خطر سقوط اجسام از ارتفاع روی افراد پایین", "خطر لغزش روی سطح خیس", "خطر خاصی در این تصویر وجود ندارد"],
+      q3: ["خروج فوری از محدوده زیرین و هشداردهی", "ایستادن زیر محدوده و نگاه کردن به بالا", "ادامه کار در همان نقطه با احتیاط", "بی‌توجهی و عبور از زیر بار"]
     },
     {
       code: "H06", num: 6,
-      q1: [
-        "خطر مسمومیت تنفسی",
-        "خطر برخورد با جرثقیل",
-        "خطر سقوط به دلیل نردبان ناایمن یا نامناسب",
-        "خطر خاصی در این تصویر وجود ندارد"
-      ],
-      q3: [
-        "بالا رفتن سریع از نردبان",
-        "تکیه دادن نردبان به دیوار و ادامه کار",
-        "عدم صعود از نردبان و گزارش برای تعویض",
-        "بی‌توجهی به وضعیت نردبان"
-      ]
+      q1: ["خطر مسمومیت تنفسی", "خطر برخورد با جرثقیل", "خطر سقوط به دلیل نردبان ناایمن یا نامناسب", "خطر خاصی در این تصویر وجود ندارد"],
+      q3: ["بالا رفتن سریع از نردبان", "تکیه دادن نردبان به دیوار و ادامه کار", "عدم صعود از نردبان و گزارش برای تعویض", "بی‌توجهی به وضعیت نردبان"]
     },
     {
       code: "H07", num: 7,
-      q1: [
-        "خطر برق‌گرفتگی ناشی از کابل برق آسیب‌دیده و لخت شده روی کف",
-        "خطر ریزش مصالح از بالا",
-        "خطر سقوط از داربست",
-        "خطر خاصی در این تصویر وجود ندارد"
-      ],
-      q3: [
-        "جابه‌جا کردن کابل با دست خالی",
-        "عدم تماس، فاصله گرفتن و گزارش به برق‌کار",
-        "عبور از روی کابل بدون توجه",
-        "پوشاندن کابل با خاک یا مصالح"
-      ]
+      q1: ["خطر برق‌گرفتگی ناشی از کابل برق آسیب‌دیده و لخت شده روی کف", "خطر ریزش مصالح از بالا", "خطر سقوط از داربست", "خطر خاصی در این تصویر وجود ندارد"],
+      q3: ["جابه‌جا کردن کابل با دست خالی", "عدم تماس، فاصله گرفتن و گزارش به برق‌کار", "عبور از روی کابل بدون توجه", "پوشاندن کابل با خاک یا مصالح"]
     },
     {
       code: "H08", num: 8,
-      q1: [
-        "خطر برق‌گرفتگی در کارگاه",
-        "خطر ریزش یا برخورد ناشی از چیدمان ناپایدار مصالح",
-        "خطر سقوط از نردبان",
-        "خطر خاصی در این تصویر وجود ندارد"
-      ],
-      q3: [
-        "فاصله گرفتن از توده مصالح و درخواست اصلاح چیدمان",
-        "تکیه دادن به مصالح هنگام استراحت",
-        "برداشتن مصالح از پایین توده",
-        "بی‌توجهی و کار کردن کنار توده مصالح"
-      ]
+      q1: ["خطر برق‌گرفتگی در کارگاه", "خطر ریزش یا برخورد ناشی از چیدمان ناپایدار مصالح", "خطر سقوط از نردبان", "خطر خاصی در این تصویر وجود ندارد"],
+      q3: ["فاصله گرفتن از توده مصالح و درخواست اصلاح چیدمان", "تکیه دادن به مصالح هنگام استراحت", "برداشتن مصالح از پایین توده", "بی‌توجهی و کار کردن کنار توده مصالح"]
     },
     {
       code: "H09", num: 9,
-      q1: [
-        "فقط خطر لغزش روی آب کف کارگاه",
-        "خطر برخورد با دیوار",
-        "خطر شدید برق‌گرفتگی ناشی از ترکیب کابل برق و آب",
-        "خطر خاصی در این تصویر وجود ندارد"
-      ],
-      q3: [
-        "عبور سریع از روی آب با کفش معمولی",
-        "کشیدن کابل به بیرون از آب با دست",
-        "عدم ورود به ناحیه خیس، قطع برق و گزارش فوری",
-        "بی‌توجهی و ادامه کار در کنار آب"
-      ]
+      q1: ["فقط خطر لغزش روی آب کف کارگاه", "خطر برخورد با دیوار", "خطر شدید برق‌گرفتگی ناشی از ترکیب کابل برق و آب", "خطر خاصی در این تصویر وجود ندارد"],
+      q3: ["عبور سریع از روی آب با کفش معمولی", "کشیدن کابل به بیرون از آب با دست", "عدم ورود به ناحیه خیس، قطع برق و گزارش فوری", "بی‌توجهی و ادامه کار در کنار آب"]
     },
     {
       code: "H10", num: 10,
-      q1: [
-        "خطر برق‌گرفتگی فوری برای کارگر حاضر در صحنه",
-        "خطر سقوط از نردبان",
-        "خطر مسدود شدن مسیر عبور",
-        "خطر خاصی در این تصویر وجود ندارد"
-      ],
-      q3: [
-        "هشدار فوری برای دور کردن کارگر از منبع برق",
-        "تماشا کردن بدون دخالت",
-        "نزدیک شدن به منبع برق برای کمک دستی",
-        "ادامه کار خود بدون اطلاع به کارگر"
-      ]
+      q1: ["خطر برق‌گرفتگی فوری برای کارگر حاضر در صحنه", "خطر سقوط از نردبان", "خطر مسدود شدن مسیر عبور", "خطر خاصی در این تصویر وجود ندارد"],
+      q3: ["هشدار فوری برای دور کردن کارگر از منبع برق", "تماشا کردن بدون دخالت", "نزدیک شدن به منبع برق برای کمک دستی", "ادامه کار خود بدون اطلاع به کارگر"]
     },
     {
       code: "H11", num: 11,
-      q1: [
-        "خطر سقوط اجسام از ارتفاع",
-        "خطر برخورد یا قرار گرفتن در شعاع حرکتی و نقطه کور ماشین‌آلات سنگین (بیل مکانیکی)",
-        "خطر برق‌گرفتگی از تابلو برق",
-        "خطر خاصی در این تصویر وجود ندارد"
-      ],
-      q3: [
-        "نزدیک شدن سریع از پشت دستگاه برای عبور",
-        "حفظ فاصله ایمن خارج از شعاع حرکتی و نقطه کور و هماهنگی با اپراتور",
-        "ایستادن کنار بیل مکانیکی بدون اطلاع اپراتور",
-        "بی‌توجهی و ادامه کار در کنار مسیر حرکت دستگاه"
-      ]
+      q1: ["خطر سقوط اجسام از ارتفاع", "خطر برخورد یا قرار گرفتن در شعاع حرکتی و نقطه کور ماشین‌آلات سنگین (بیل مکانیکی)", "خطر برق‌گرفتگی از تابلو برق", "خطر خاصی در این تصویر وجود ندارد"],
+      q3: ["نزدیک شدن سریع از پشت دستگاه برای عبور", "حفظ فاصله ایمن خارج از شعاع حرکتی و نقطه کور و هماهنگی با اپراتور", "ایستادن کنار بیل مکانیکی بدون اطلاع اپراتور", "بی‌توجهی و ادامه کار در کنار مسیر حرکت دستگاه"]
     },
     {
       code: "H12", num: 12,
-      q1: [
-        "فقط یک خطر جزئی و قابل چشم‌پوشی",
-        "خطر نبود روشنایی کافی",
-        "وجود چند خطر هم‌زمان (گذرگاه موقت ناایمن، میلگردهای بدون حفاظ و پروژکتور در محدوده)",
-        "خطر خاصی در این تصویر وجود ندارد"
-      ],
-      q3: [
-        "عبور سریع از روی تخته‌های پل موقت",
-        "اصلاح فقط یکی از موارد و ادامه عبور",
-        "عدم عبور از گذرگاه ناایمن، دوری از میلگردهای بدون حفاظ و گزارش به تیم HSE",
-        "بی‌توجهی و ادامه تردد از روی تخته"
-      ]
+      q1: ["فقط یک خطر جزئی و قابل چشم‌پوشی", "خطر نبود روشنایی کافی", "وجود چند خطر هم‌زمان (گذرگاه موقت ناایمن، میلگردهای بدون حفاظ و پروژکتور در محدوده)", "خطر خاصی در این تصویر وجود ندارد"],
+      q3: ["عبور سریع از روی تخته‌های پل موقت", "اصلاح فقط یکی از موارد و ادامه عبور", "عدم عبور از گذرگاه ناایمن، دوری از میلگردهای بدون حفاظ و گزارش به تیم HSE", "بی‌توجهی و ادامه تردد از روی تخته"]
     }
   ];
 
   const SELF_ASSESS_2D = [
-    "پیش از این چقدر با بازی‌های کامپیوتری سه‌بعدی یا فناوری واقعیت مجازی (VR) آشنایی و سابقه کار داشته‌اید؟",
-    "چقدر مطمئن هستید که خطرات موجود در این ۱۲ تصویر را به درستی تشخیص داده و بهترین اقدام ایمنی را انتخاب کرده‌اید؟",
-    "به نظر شما تصاویر این آزمون چقدر واقعی و شبیه به شرایط و خطرات واقعی کارگاه‌های ساختمانی بود؟",
-    "درک تصاویر، خواندن سؤالات و پاسخ‌دهی به این آزمون چقدر برای شما ساده و قابل فهم بود؟",
-    "چقدر مایل هستید در آینده از چنین آزمون‌های تصویری برای آموزش ایمنی و یادگیری خطرات کارگاه استفاده شود؟"
+    "آشنایی و سابقه کار قبلی با بازی‌های سه‌بعدی یا واقعیت مجازی (VR)",
+    "اطمینان از تشخیص درست خطرات و انتخاب بهترین اقدام ایمنی در ۱۲ تصویر",
+    "میزان واقعی بودن تصاویر و شباهت به شرایط کارگاه‌های ساختمانی",
+    "سادگی و قابل فهم بودن تصاویر، سؤالات و پاسخ‌دهی",
+    "تمایل به استفاده از آزمون‌های تصویری برای آموزش ایمنی در آینده"
   ];
 
   const SELF_ASSESS_VR = [
-    "پیش از این چقدر با بازی‌های کامپیوتری سه‌بعدی یا فناوری واقعیت مجازی (VR) آشنایی و سابقه کار داشته‌اید؟",
-    "چقدر مطمئن هستید که خطرات موجود در این ۱۲ صحنه واقعیت مجازی را به درستی تشخیص داده و بهترین اقدام ایمنی را انتخاب کرده‌اید؟",
-    "به نظر شما محیط و صحنه‌های واقعیت مجازی این آزمون چقدر واقعی و شبیه به شرایط و خطرات واقعی کارگاه‌های ساختمانی بود؟",
-    "درک صحنه‌ها، خواندن سؤالات و پاسخ‌دهی به این آزمون چقدر برای شما ساده و قابل فهم بود؟",
-    "چقدر مایل هستید در آینده از چنین آزمون‌های واقعیت مجازی برای آموزش ایمنی و یادگیری خطرات کارگاه استفاده شود؟"
+    "آشنایی و سابقه کار قبلی با بازی‌های سه‌بعدی یا واقعیت مجازی (VR)",
+    "اطمینان از تشخیص درست خطرات و انتخاب بهترین اقدام ایمنی در ۱۲ صحنه VR",
+    "میزان واقعی بودن محیط و صحنه‌های واقعیت مجازی نسبت به کارگاه واقعی",
+    "سادگی و قابل فهم بودن صحنه‌ها، سؤالات و پاسخ‌دهی",
+    "تمایل به استفاده از آزمون‌های واقعیت مجازی برای آموزش ایمنی در آینده"
   ];
 
-  // =========================================================================
-  // وضعیت اپلیکیشن
-  // =========================================================================
   let startTime = Date.now();
   let formState = {};
   let currentStep = 0;
-  let activeForm = null;
+  let adminData = null;
+  let adminPin = sessionStorage.getItem("research_admin_pin") || "";
+  let adminTab = "2D_Test";
 
   const app = document.getElementById("app");
   const topbar = document.getElementById("topbar");
@@ -765,9 +504,8 @@
     document.getElementById("lightbox-img").src = src;
     document.getElementById("lightbox").classList.add("open");
   }
-  function closeLightbox() {
-    document.getElementById("lightbox").classList.remove("open");
-  }
+  function closeLightbox() { document.getElementById("lightbox").classList.remove("open"); }
+  function closeDetailModal() { document.getElementById("detail-modal").classList.remove("open"); }
 
   function updateProgress(step, total, title) {
     topbar.style.display = "block";
@@ -780,9 +518,7 @@
   function copyDirectLink(formKey) {
     const url = new URL(window.location.href);
     url.searchParams.set("form", formKey);
-    navigator.clipboard.writeText(url.toString()).then(() => {
-      showToast("لینک مستقیم کپی شد!");
-    });
+    navigator.clipboard.writeText(url.toString()).then(() => showToast("لینک مستقیم کپی شد!"));
   }
 
   function goToForm(formKey) {
@@ -800,22 +536,20 @@
   }
 
   // =========================================================================
-  // صفحه اصلی (پورتال پژوهشگر)
+  // پورتال پژوهشگر
   // =========================================================================
   function renderPortal() {
     topbar.style.display = "none";
+    app.classList.remove("wide");
     app.innerHTML = `
       <div class="card hero">
         <span class="badge">پورتال پژوهشگر | ایمنی ساخت‌وساز و واقعیت مجازی</span>
         <h1>سامانه آنلاین پرسشنامه‌های تحقیقاتی</h1>
         <p class="subtitle">برای ارسال هر پرسشنامه به گروه هدف، روی «کپی لینک مستقیم» بزنید تا شرکت‌کننده مستقیماً وارد همان فرم شود.</p>
-      </div>
-
-      ${SCRIPT_URL.includes("PASTE_YOUR") ? `
-        <div class="alert alert-info">
-          <strong>حالت پیش‌نمایش فعال است:</strong> هنوز لینک گوگل اسکریپت (<code>SCRIPT_URL</code>) در کد قرار داده نشده است. پس از تکمیل فرم‌ها می‌توانید خروجی JSON را برای تست دانلود کنید.
+        <div style="margin-top:18px;">
+          <button class="btn btn-dark btn-sm" onclick="goToForm('admin')">📊 ورود به پنل مدیریت و تحلیل داده‌ها</button>
         </div>
-      ` : ""}
+      </div>
 
       <div class="portal-grid">
         <div class="portal-card">
@@ -853,6 +587,359 @@
             <button class="btn btn-outline btn-sm" onclick="copyDirectLink('vr')">کپی لینک مستقیم</button>
           </div>
         </div>
+      </div>
+    `;
+  }
+
+  // =========================================================================
+  // پنل مدیریت و تحلیل داده‌ها (Admin Dashboard)
+  // =========================================================================
+  function renderAdminGate(errMsg = "") {
+    topbar.style.display = "none";
+    app.classList.remove("wide");
+    app.innerHTML = `
+      <div class="card" style="max-width:440px; margin:40px auto; text-align:center;">
+        <span class="badge">دسترسی ویژه پژوهشگر</span>
+        <h2>ورود به پنل مدیریت پرسشنامه‌ها</h2>
+        <p class="subtitle" style="margin-bottom:20px;">برای مشاهده آمار شرکت‌کنندگان و تحلیل پاسخ‌ها، رمز عبور را وارد کنید.</p>
+        ${errMsg ? `<div class="alert alert-error" style="display:block;">${errMsg}</div>` : ""}
+        <div class="field">
+          <input type="password" id="pin-input" placeholder="رمز عبور (پیش‌فرض: 1405)" onkeydown="if(event.key==='Enter') loginAdmin()" style="text-align:center; letter-spacing:4px;" />
+        </div>
+        <div style="display:flex; gap:10px; justify-content:center;">
+          <button class="btn btn-outline" onclick="goHome()">بازگشت</button>
+          <button id="login-btn" class="btn btn-primary" onclick="loginAdmin()">ورود و بارگذاری داده‌ها</button>
+        </div>
+      </div>
+    `;
+  }
+
+  async function loginAdmin(useSavedPin = false) {
+    const pin = useSavedPin ? adminPin : (document.getElementById("pin-input")?.value || "").trim();
+    if (!pin) return renderAdminGate("لطفاً رمز عبور را وارد کنید.");
+
+    const btn = document.getElementById("login-btn");
+    if (btn) { btn.disabled = true; btn.textContent = "در حال دریافت داده‌ها..."; }
+
+    try {
+      const res = await fetch(`${SCRIPT_URL}?pin=${encodeURIComponent(pin)}`);
+      const json = await res.json();
+      if (json.status === "unauthorized") {
+        sessionStorage.removeItem("research_admin_pin");
+        adminPin = "";
+        return renderAdminGate("رمز عبور اشتباه است.");
+      }
+      if (json.status !== "success") {
+        return renderAdminGate("خطا در خواندن شیت: " + (json.message || "نامشخص"));
+      }
+      adminPin = pin;
+      sessionStorage.setItem("research_admin_pin", pin);
+      adminData = json.data;
+      renderAdminDashboard();
+    } catch (err) {
+      renderAdminGate("اتصال به گوگل اسکریپت برقرار نشد. مطمئن شوید کد doGet را در Apps Script ذخیره و New Version دیپلوی کرده‌اید.");
+    }
+  }
+
+  function avg(arr) {
+    const nums = arr.map(Number).filter(n => !isNaN(n) && n > 0);
+    if (!nums.length) return 0;
+    return nums.reduce((a, b) => a + b, 0) / nums.length;
+  }
+
+  function avgAll(arr) {
+    const nums = arr.map(Number).filter(n => !isNaN(n));
+    if (!nums.length) return 0;
+    return nums.reduce((a, b) => a + b, 0) / nums.length;
+  }
+
+  function exportCSV(sheetKey) {
+    const rows = adminData[sheetKey] || [];
+    if (!rows.length) return showToast("داده‌ای برای دانلود وجود ندارد.");
+    const headers = Object.keys(rows[0]);
+    const csvLines = [
+      headers.join(","),
+      ...rows.map(r => headers.map(h => `"${String(r[h] ?? "").replace(/"/g, '""')}"`).join(","))
+    ];
+    const blob = new Blob(["\uFEFF" + csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `${sheetKey}_${new Date().toISOString().slice(0,10)}.csv`;
+    a.click();
+  }
+
+  function openRowDetail(sheetKey, idx) {
+    const row = adminData[sheetKey][idx];
+    document.getElementById("modal-title").textContent = `جزئیات ردیف #${idx + 1} (${sheetKey})`;
+    document.getElementById("modal-body").innerHTML = `
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>فیلد</th><th>مقدار ثبت‌شده</th></tr></thead>
+          <tbody>
+            ${Object.entries(row).map(([k, v]) => `<tr><td><strong>${k}</strong></td><td>${v !== "" && v !== undefined ? v : "—"}</td></tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+    document.getElementById("detail-modal").classList.add("open");
+  }
+
+  function renderAdminDashboard() {
+    topbar.style.display = "none";
+    app.classList.add("wide");
+
+    const exp = adminData.Experts || [];
+    const d2 = adminData["2D_Test"] || [];
+    const vr = adminData.VR_SelfAssess || [];
+    const total = exp.length + d2.length + vr.length;
+
+    const allDurations = [...exp, ...d2, ...vr].map(r => Number(r.duration_seconds)).filter(n => n > 0);
+    const avgSec = allDurations.length ? Math.round(avg(allDurations)) : 0;
+    const avgTimeStr = avgSec >= 60 ? `${Math.floor(avgSec/60)} دقیقه و ${avgSec%60} ثانیه` : `${avgSec} ثانیه`;
+
+    let tabContent = "";
+
+    // ---------------- تب خبرگان ----------------
+    if (adminTab === "Experts") {
+      tabContent = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <h2 style="margin:0;">تحلیل پرسشنامه خبرگان (${exp.length} نفر)</h2>
+          <button class="btn btn-outline btn-sm" onclick="exportCSV('Experts')">📥 دانلود CSV خبرگان</button>
+        </div>
+        ${!exp.length ? `<p class="subtitle">هنوز پاسخی برای پرسشنامه خبرگان ثبت نشده است.</p>` : `
+          <h3>۱. میانگین مقایسه‌های زوجی (AHP)</h3>
+          <p class="subtitle" style="font-size:0.84rem; margin-bottom:10px;">عدد مثبت = برتری معیار راست | ۱ = برابر | عدد منفی = برتری معیار چپ</p>
+          <div class="table-wrap" style="margin-bottom:22px;">
+            <table>
+              <thead><tr><th>معیار راست</th><th>در برابر معیار چپ</th><th>میانگین امتیاز ثبت‌شده</th></tr></thead>
+              <tbody>
+                ${AHP_PAIRS.map(p => {
+                  const m = avgAll(exp.map(r => r[p.id]));
+                  return `<tr><td>${p.right}</td><td>${p.left}</td><td><strong>${m.toFixed(2)}</strong></td></tr>`;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+
+          <h3>۲. امتیازدهی مبنا به ۱۲ مخاطره (مدل CSRI)</h3>
+          <div class="table-wrap" style="margin-bottom:22px;">
+            <table>
+              <thead><tr><th>کد</th><th>شرح مخاطره</th><th>میانگین احتمال (۱-۵)</th><th>میانگین شدت (۱-۵)</th><th>نمره ریسک (P×S)</th></tr></thead>
+              <tbody>
+                ${CSRI_HAZARDS.map(h => {
+                  const pAvg = avg(exp.map(r => r[`${h.code}_Prob`]));
+                  const sAvg = avg(exp.map(r => r[`${h.code}_Sev`]));
+                  const risk = pAvg * sAvg;
+                  const pillClass = risk >= 15 ? "pill-red" : (risk >= 9 ? "pill-amber" : "pill-green");
+                  return `<tr>
+                    <td><span class="code-tag">${h.code}</span></td>
+                    <td>${h.desc}</td>
+                    <td>${pAvg.toFixed(2)}</td>
+                    <td>${sAvg.toFixed(2)}</td>
+                    <td><span class="pill ${pillClass}">${risk.toFixed(2)}</span></td>
+                  </tr>`;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+
+          <h3>۳. فهرست خبرگان شرکت‌کننده</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>سمت شغلی</th><th>سابقه کار</th><th>مدرک</th><th>زمان (ثانیه)</th><th>تاریخ ثبت</th><th>جزئیات</th></tr></thead>
+              <tbody>
+                ${exp.map((r, i) => `<tr>
+                  <td>${i + 1}</td>
+                  <td>${r.role || "—"}</td>
+                  <td>${r.experience || "—"}</td>
+                  <td>${r.education || "—"}</td>
+                  <td>${r.duration_seconds || "—"}</td>
+                  <td>${r.Timestamp || "—"}</td>
+                  <td><button class="btn btn-outline btn-sm" onclick="openRowDetail('Experts', ${i})">مشاهده</button></td>
+                </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        `}
+      `;
+    }
+
+    // ---------------- تب آزمون دوبعدی ----------------
+    else if (adminTab === "2D_Test") {
+      tabContent = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <h2 style="margin:0;">تحلیل آزمون تصویری دوبعدی (${d2.length} نفر)</h2>
+          <button class="btn btn-outline btn-sm" onclick="exportCSV('2D_Test')">📥 دانلود CSV آزمون دوبعدی</button>
+        </div>
+        ${!d2.length ? `<p class="subtitle">هنوز پاسخی برای آزمون دوبعدی ثبت نشده است.</p>` : `
+          <h3>۱. عملکرد شرکت‌کنندگان به تفکیک ۱۲ صحنه</h3>
+          <div class="table-wrap" style="margin-bottom:22px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>کد</th>
+                  <th>تشخیص درست خطر (Q1)</th>
+                  <th>میانگین ریسک درک‌شده (Q2)</th>
+                  <th>اقدام ایمنی صحیح (Q3)</th>
+                  <th>آشنایی قبلی «بله» (Q4)</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${SCENES_2D.map(sc => {
+                  const key = ANSWER_KEY_2D[sc.code];
+                  const q1Ok = d2.filter(r => Number(r[`${sc.code}_Q1`]) === key.q1).length;
+                  const q3Ok = d2.filter(r => Number(r[`${sc.code}_Q3`]) === key.q3).length;
+                  const q4Yes = d2.filter(r => r[`${sc.code}_Q4`] === "بله").length;
+                  const q2Avg = avg(d2.map(r => r[`${sc.code}_Q2`]));
+                  const q1Pct = Math.round((q1Ok / d2.length) * 100);
+                  const q3Pct = Math.round((q3Ok / d2.length) * 100);
+                  const q4Pct = Math.round((q4Yes / d2.length) * 100);
+                  return `<tr>
+                    <td><span class="code-tag">${sc.code}</span></td>
+                    <td><span class="pill ${q1Pct >= 70 ? 'pill-green' : q1Pct >= 40 ? 'pill-amber' : 'pill-red'}">${q1Pct}%</span> (${q1Ok}/${d2.length})</td>
+                    <td><strong>${q2Avg.toFixed(2)}</strong> / 5</td>
+                    <td><span class="pill ${q3Pct >= 70 ? 'pill-green' : q3Pct >= 40 ? 'pill-amber' : 'pill-red'}">${q3Pct}%</span> (${q3Ok}/${d2.length})</td>
+                    <td>${q4Pct}%</td>
+                  </tr>`;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+
+          <h3>۲. میانگین سؤالات خودارزیابی (از ۵)</h3>
+          <div style="margin-bottom:22px;">
+            ${SELF_ASSESS_2D.map((q, idx) => {
+              const m = avg(d2.map(r => r[`SelfAssess_${idx + 1}`]));
+              const pct = Math.round((m / 5) * 100);
+              return `<div class="bar-row">
+                <div class="bar-head"><span>${idx + 1}. ${q}</span><strong>${m.toFixed(2)} / 5</strong></div>
+                <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+              </div>`;
+            }).join("")}
+          </div>
+
+          <h3>۳. فهرست شرکت‌کنندگان و نمرات (از ۱۲)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>کد</th><th>شغل</th><th>سن / سابقه</th><th>دوره HSE</th><th>نمره تشخیص (Q1)</th><th>نمره اقدام (Q3)</th><th>زمان (ثانیه)</th><th>جزئیات</th></tr></thead>
+              <tbody>
+                ${d2.map((r, i) => {
+                  let s1 = 0, s3 = 0;
+                  SCENES_2D.forEach(sc => {
+                    if (Number(r[`${sc.code}_Q1`]) === ANSWER_KEY_2D[sc.code].q1) s1++;
+                    if (Number(r[`${sc.code}_Q3`]) === ANSWER_KEY_2D[sc.code].q3) s3++;
+                  });
+                  return `<tr>
+                    <td>${i + 1}</td>
+                    <td>${r.participant_code || "—"}</td>
+                    <td>${r.job || "—"}</td>
+                    <td>${r.age || "—"} / ${r.work_exp ?? "—"}</td>
+                    <td>${r.hse_course || "—"}</td>
+                    <td><strong>${s1}</strong> / 12</td>
+                    <td><strong>${s3}</strong> / 12</td>
+                    <td>${r.duration_seconds || "—"}</td>
+                    <td><button class="btn btn-outline btn-sm" onclick="openRowDetail('2D_Test', ${i})">مشاهده</button></td>
+                  </tr>`;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        `}
+      `;
+    }
+
+    // ---------------- تب خودارزیابی VR ----------------
+    else if (adminTab === "VR_SelfAssess") {
+      tabContent = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <h2 style="margin:0;">تحلیل خودارزیابی واقعیت مجازی (${vr.length} نفر)</h2>
+          <button class="btn btn-outline btn-sm" onclick="exportCSV('VR_SelfAssess')">📥 دانلود CSV گروه VR</button>
+        </div>
+        ${!vr.length ? `<p class="subtitle">هنوز پاسخی برای گروه واقعیت مجازی ثبت نشده است.</p>` : `
+          <h3>۱. میانگین سؤالات خودارزیابی VR (از ۵)</h3>
+          <div style="margin-bottom:22px;">
+            ${SELF_ASSESS_VR.map((q, idx) => {
+              const m = avg(vr.map(r => r[`VR_SelfAssess_${idx + 1}`]));
+              const pct = Math.round((m / 5) * 100);
+              return `<div class="bar-row">
+                <div class="bar-head"><span>${idx + 1}. ${q}</span><strong>${m.toFixed(2)} / 5</strong></div>
+                <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+              </div>`;
+            }).join("")}
+          </div>
+
+          <h3>۲. فهرست شرکت‌کنندگان گروه VR</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>کد</th><th>شغل</th><th>سن / سابقه</th><th>دوره HSE</th><th>میانگین خودارزیابی</th><th>تاریخ ثبت</th><th>جزئیات</th></tr></thead>
+              <tbody>
+                ${vr.map((r, i) => {
+                  const m = avg([1,2,3,4,5].map(k => r[`VR_SelfAssess_${k}`]));
+                  return `<tr>
+                    <td>${i + 1}</td>
+                    <td>${r.participant_code || "—"}</td>
+                    <td>${r.job || "—"}</td>
+                    <td>${r.age || "—"} / ${r.work_exp ?? "—"}</td>
+                    <td>${r.hse_course || "—"}</td>
+                    <td><strong>${m.toFixed(2)}</strong> / 5</td>
+                    <td>${r.Timestamp || "—"}</td>
+                    <td><button class="btn btn-outline btn-sm" onclick="openRowDetail('VR_SelfAssess', ${i})">مشاهده</button></td>
+                  </tr>`;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        `}
+      `;
+    }
+
+    app.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
+        <div>
+          <span class="badge" style="margin-bottom:6px;">پنل مدیریت پژوهش</span>
+          <h1 style="margin:0; font-size:1.35rem;">داشبورد پایش و تحلیل پرسشنامه‌ها</h1>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-outline btn-sm" onclick="loginAdmin(true)">🔄 بروزرسانی داده‌ها</button>
+          <button class="btn btn-outline btn-sm" onclick="goHome()">← پورتال لینک‌ها</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">کل پاسخ‌های ثبت‌شده</span>
+          <span class="kpi-val">${total}</span>
+          <span class="kpi-sub">مجموع هر ۳ پرسشنامه</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">خبرگان (AHP & CSRI)</span>
+          <span class="kpi-val">${exp.length}</span>
+          <span class="kpi-sub">پرسشنامه ۱</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">آزمون تصویری دوبعدی</span>
+          <span class="kpi-val">${d2.length}</span>
+          <span class="kpi-sub">پرسشنامه ۲ (۱۲ صحنه)</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">خودارزیابی VR</span>
+          <span class="kpi-val">${vr.length}</span>
+          <span class="kpi-sub">پرسشنامه ۳</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">میانگین زمان تکمیل</span>
+          <span class="kpi-val" style="font-size:1.15rem; margin-top:6px;">${avgTimeStr}</span>
+          <span class="kpi-sub">در کل فرم‌ها</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="tabs">
+          <button class="tab-btn ${adminTab === '2D_Test' ? 'active' : ''}" onclick="adminTab='2D_Test'; renderAdminDashboard();">آزمون دوبعدی (${d2.length})</button>
+          <button class="tab-btn ${adminTab === 'Experts' ? 'active' : ''}" onclick="adminTab='Experts'; renderAdminDashboard();">خبرگان (${exp.length})</button>
+          <button class="tab-btn ${adminTab === 'VR_SelfAssess' ? 'active' : ''}" onclick="adminTab='VR_SelfAssess'; renderAdminDashboard();">خودارزیابی VR (${vr.length})</button>
+        </div>
+        ${tabContent}
       </div>
     `;
   }
@@ -901,11 +988,11 @@
   }
 
   // =========================================================================
-  // پرسشنامه ۱: خبرگان (Experts - Fuzzy AHP & CSRI)
+  // پرسشنامه ۱: خبرگان
   // =========================================================================
   function renderExperts() {
-    const totalSteps = 3;
-    updateProgress(currentStep, totalSteps, "پرسشنامه خبرگان (Fuzzy AHP & CSRI)");
+    app.classList.remove("wide");
+    updateProgress(currentStep, 3, "پرسشنامه خبرگان (Fuzzy AHP & CSRI)");
     let html = `<div id="form-error" class="alert alert-error"></div>`;
 
     if (currentStep === 0) {
@@ -946,7 +1033,7 @@
       html += `
         <div class="card">
           <h2>بخش ب: مقایسه زوجی معیارهای کلان ارزیابی ریسک (Fuzzy AHP)</h2>
-          <p class="subtitle" style="margin-bottom:18px;">
+          <p class="subtitle" style="margin-bottom:16px;">
             در هر سطر دو معیار مقایسه شده‌اند. اگر معیار سمت <strong>راست</strong> مهم‌تر است عددی در سمت راست ۱، اگر معیار سمت <strong>چپ</strong> مهم‌تر است عددی در سمت چپ ۱، و اگر هر دو اهمیت یکسان دارند عدد <strong>۱</strong> را انتخاب کنید.<br>
             <small>مقیاس: ۱=اهمیت برابر | ۲=کمی مهم‌تر | ۳=مهم‌تر | ۴=بسیار مهم‌تر | ۵=کاملاً مهم‌تر</small>
           </p>
@@ -959,7 +1046,6 @@
               <li><strong>قابلیت کشف:</strong> میزان آشکار یا پنهان بودن خطر برای کارگر پیش از وقوع حادثه (خطرهای پنهان و غافلگیرکننده مثل کابل لخت زیر آب، قابلیت کشف پایینی دارند).</li>
             </ul>
           </div>
-
 
           ${AHP_PAIRS.map(pair => `
             <div class="ahp-card">
@@ -1021,15 +1107,11 @@
 
   function nextExpertsStep() {
     if (currentStep === 0) {
-      if (!formState.role || !formState.experience || !formState.education) {
-        return showError("لطفاً تمام مشخصات حرفه‌ای را تکمیل کنید.");
-      }
+      if (!formState.role || !formState.experience || !formState.education) return showError("لطفاً تمام مشخصات حرفه‌ای را تکمیل کنید.");
       currentStep = 1;
     } else if (currentStep === 1) {
       for (const p of AHP_PAIRS) {
-        if (formState[p.id] === undefined) {
-          return showError("لطفاً هر ۳ مقایسه زوجی را علامت بزنید.");
-        }
+        if (formState[p.id] === undefined) return showError("لطفاً هر ۳ مقایسه زوجی را علامت بزنید.");
       }
       currentStep = 2;
     }
@@ -1047,11 +1129,11 @@
   }
 
   // =========================================================================
-  // پرسشنامه ۲: آزمون تصویری دوبعدی (2D_Test)
+  // پرسشنامه ۲: آزمون تصویری دوبعدی
   // =========================================================================
   function render2D() {
-    const totalSteps = 14;
-    updateProgress(currentStep, totalSteps, "آزمون تصویری ایمنی کارگاه (۱۲ صحنه)");
+    app.classList.remove("wide");
+    updateProgress(currentStep, 14, "آزمون تصویری ایمنی کارگاه (۱۲ صحنه)");
     let html = `<div id="form-error" class="alert alert-error"></div>`;
 
     if (currentStep === 0) {
@@ -1110,7 +1192,7 @@
             <img src="${imgPath}" alt="صحنه ${sc.code}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
             <div class="img-fallback" style="display:none;">
               تصویر <code>${imgPath}</code> یافت نشد.<br/>
-              <small>فایل‌های H01.jpg تا H12.jpg را در پوشه images کنار index.html قرار دهید.</small>
+              <small>فایل‌های H01.jpeg تا H12.jpeg را در پوشه images کنار index.html قرار دهید.</small>
             </div>
             <span class="zoom-hint">🔍 برای بزرگ‌نمایی کلیک کنید</span>
           </div>
@@ -1142,12 +1224,19 @@
         </div>
       `;
     } else if (currentStep === 13) {
+      const fullQ2D = [
+        "پیش از این چقدر با بازی‌های کامپیوتری سه‌بعدی یا فناوری واقعیت مجازی (VR) آشنایی و سابقه کار داشته‌اید؟",
+        "چقدر مطمئن هستید که خطرات موجود در این ۱۲ تصویر را به درستی تشخیص داده و بهترین اقدام ایمنی را انتخاب کرده‌اید؟",
+        "به نظر شما تصاویر این آزمون چقدر واقعی و شبیه به شرایط و خطرات واقعی کارگاه‌های ساختمانی بود؟",
+        "درک تصاویر، خواندن سؤالات و پاسخ‌دهی به این آزمون چقدر برای شما ساده و قابل فهم بود؟",
+        "چقدر مایل هستید در آینده از چنین آزمون‌های تصویری برای آموزش ایمنی و یادگیری خطرات کارگاه استفاده شود؟"
+      ];
       html += `
         <div class="card">
           <h2>بخش پایانی: سؤالات خودارزیابی</h2>
           <p class="subtitle" style="margin-bottom:20px;">لطفاً میزان موافقت یا ارزیابی خود را برای هر مورد از ۱ (بسیار کم) تا ۵ (بسیار زیاد) مشخص کنید.</p>
 
-          ${SELF_ASSESS_2D.map((q, idx) => `
+          ${fullQ2D.map((q, idx) => `
             <div class="field">
               <label class="q-label">${idx + 1}. ${q} <span class="req">*</span></label>
               ${renderLikert(`SelfAssess_${idx + 1}`, LIKERT_5, formState[`SelfAssess_${idx + 1}`])}
@@ -1184,18 +1273,24 @@
 
   function submit2D() {
     for (let i = 1; i <= 5; i++) {
-      if (!formState[`SelfAssess_${i}`]) {
-        return showError(`لطفاً به سؤال شماره ${i} خودارزیابی پاسخ دهید.`);
-      }
+      if (!formState[`SelfAssess_${i}`]) return showError(`لطفاً به سؤال شماره ${i} خودارزیابی پاسخ دهید.`);
     }
     sendData("2D_Test", formState);
   }
 
   // =========================================================================
-  // پرسشنامه ۳: خودارزیابی واقعیت مجازی (VR_SelfAssess)
+  // پرسشنامه ۳: خودارزیابی VR
   // =========================================================================
   function renderVR() {
+    app.classList.remove("wide");
     updateProgress(0, 1, "پرسشنامه خودارزیابی واقعیت مجازی (VR)");
+    const fullQVR = [
+      "پیش از این چقدر با بازی‌های کامپیوتری سه‌بعدی یا فناوری واقعیت مجازی (VR) آشنایی و سابقه کار داشته‌اید؟",
+      "چقدر مطمئن هستید که خطرات موجود در این ۱۲ صحنه واقعیت مجازی را به درستی تشخیص داده و بهترین اقدام ایمنی را انتخاب کرده‌اید؟",
+      "به نظر شما محیط و صحنه‌های واقعیت مجازی این آزمون چقدر واقعی و شبیه به شرایط و خطرات واقعی کارگاه‌های ساختمانی بود؟",
+      "درک صحنه‌ها، خواندن سؤالات و پاسخ‌دهی به این آزمون چقدر برای شما ساده و قابل فهم بود؟",
+      "چقدر مایل هستید در آینده از چنین آزمون‌های واقعیت مجازی برای آموزش ایمنی و یادگیری خطرات کارگاه استفاده شود؟"
+    ];
     app.innerHTML = `
       <div id="form-error" class="alert alert-error"></div>
       <div class="card hero" style="text-align:right; padding:26px;">
@@ -1233,7 +1328,7 @@
 
       <div class="card">
         <h2>سؤالات خودارزیابی</h2>
-        ${SELF_ASSESS_VR.map((q, idx) => `
+        ${fullQVR.map((q, idx) => `
           <div class="field">
             <label class="q-label">${idx + 1}. ${q} <span class="req">*</span></label>
             ${renderLikert(`VR_SelfAssess_${idx + 1}`, LIKERT_5, formState[`VR_SelfAssess_${idx + 1}`])}
@@ -1253,22 +1348,17 @@
       return showError("لطفاً مشخصات فردی را کامل وارد کنید.");
     }
     for (let i = 1; i <= 5; i++) {
-      if (!formState[`VR_SelfAssess_${i}`]) {
-        return showError(`لطفاً به سؤال شماره ${i} خودارزیابی پاسخ دهید.`);
-      }
+      if (!formState[`VR_SelfAssess_${i}`]) return showError(`لطفاً به سؤال شماره ${i} خودارزیابی پاسخ دهید.`);
     }
     sendData("VR_SelfAssess", formState);
   }
 
   // =========================================================================
-  // ارسال داده‌ها به Google Sheets
+  // ارسال داده‌ها
   // =========================================================================
   async function sendData(formType, dataObj) {
     const btn = document.getElementById("submit-btn");
-    if (btn) {
-      btn.disabled = true;
-      btn.textContent = "در حال ارسال اطلاعات...";
-    }
+    if (btn) { btn.disabled = true; btn.textContent = "در حال ارسال اطلاعات..."; }
 
     const payload = {
       formType: formType,
@@ -1276,54 +1366,32 @@
       ...dataObj
     };
 
-    const isPreview = !SCRIPT_URL || SCRIPT_URL.includes("PASTE_YOUR");
-
-    if (!isPreview) {
-      try {
-        await fetch(SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
-      } catch (err) {
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = "ثبت نهایی پرسشنامه ✓";
-        }
-        return showError("خطا در اتصال به سرور. لطفاً اینترنت خود را بررسی کرده و دوباره تلاش کنید.");
-      }
+    try {
+      await fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+    } catch (err) {
+      if (btn) { btn.disabled = false; btn.textContent = "ثبت نهایی پرسشنامه ✓"; }
+      return showError("خطا در اتصال به سرور. لطفاً اینترنت خود را بررسی کرده و دوباره تلاش کنید.");
     }
 
     topbar.style.display = "none";
-    window._lastPayload = payload;
     app.innerHTML = `
       <div class="card success-box">
         <div class="success-icon">✓</div>
         <h1>پاسخ شما با موفقیت ثبت شد</h1>
-        <p class="subtitle" style="margin: 12px 0 24px;">
-          از همکاری ارزشمند شما در این پژوهش علمی صمیمانه سپاسگزاریم.
-          ${isPreview ? "<br/><strong>(حالت پیش‌نمایش: لینک گوگل اسکریپت هنوز تنظیم نشده است)</strong>" : ""}
-        </p>
-        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
-          ${isPreview ? `<button class="btn btn-outline" onclick="downloadLastJson()">دانلود خروجی تست (JSON)</button>` : ""}
-          <button class="btn btn-primary" onclick="location.reload()">تکمیل پرسشنامه جدید</button>
-        </div>
+        <p class="subtitle" style="margin: 12px 0 24px;">از همکاری ارزشمند شما در این پژوهش علمی صمیمانه سپاسگزاریم.</p>
+        <button class="btn btn-primary" onclick="location.reload()">تکمیل پرسشنامه جدید</button>
       </div>
     `;
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  function downloadLastJson() {
-    const blob = new Blob([JSON.stringify(window._lastPayload, null, 2)], { type: "application/json" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `${window._lastPayload.formType}_test.json`;
-    a.click();
-  }
-
   // =========================================================================
-  // مسیریاب (Router)
+  // مسیریاب
   // =========================================================================
   function initRouter() {
     const params = new URLSearchParams(window.location.search);
@@ -1331,12 +1399,14 @@
     formState = {};
     currentStep = 0;
     startTime = Date.now();
-    activeForm = f;
 
     if (f === "experts") renderExperts();
     else if (f === "2d") render2D();
     else if (f === "vr") renderVR();
-    else renderPortal();
+    else if (f === "admin") {
+      if (adminPin) loginAdmin(true);
+      else renderAdminGate();
+    } else renderPortal();
   }
 
   window.addEventListener("popstate", initRouter);
